@@ -1,10 +1,9 @@
 // Mode hors ligne : la carte et toutes ses photos restent sur l'iPad si le Wi-Fi coupe.
 // - menu.json : réseau d'abord (pour avoir les prix du jour), sinon la dernière version gardée
 // - pages, logo, polices, photos Shopify : servis depuis l'iPad, rafraîchis en arrière-plan
-const SHELL = 'carte-shell-v1';
+const SHELL = 'carte-shell-v2';
 const PHOTOS = 'carte-photos-v1';
-const SHELL_FILES = ['./', 'index.html', 'logo.png', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'menu.json',
-  'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
+const SHELL_FILES = ['./', 'index.html', 'logo.png', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'menu.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));

@@ -46,11 +46,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cat .n{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted);background:var(--sunk);border-radius:99px;padding:3px 10px}
 .cat.on{background:var(--pink-l);color:var(--pink-d)}
 .cat.on .n{background:var(--pink);color:#fff}
-.shopcard{margin-top:16px;padding:16px;border-radius:20px;background:var(--cyan-l);display:flex;gap:14px;align-items:center}
-.shopcard .qr{flex:none;width:84px;height:84px;background:#fff;border-radius:12px;padding:7px}
-.shopcard .qr svg{width:100%;height:100%;display:block}
-.shopcard b{display:block;font-size:15px;color:var(--cyan-d);margin-bottom:3px}
-.shopcard span{font-size:13px;line-height:1.35;color:var(--ink)}
 
 .main{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding:0 34px 60px;padding-right:max(34px,env(safe-area-inset-right));scroll-behavior:smooth}
@@ -112,11 +107,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row b{font-weight:700;color:var(--pink-d);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:9px 15px;border-radius:99px;background:var(--cyan-l);color:var(--cyan-d);font-weight:600;font-size:16px}
-.order{display:flex;gap:16px;align-items:center;padding:18px 38px 24px;border-top:1px solid var(--line);background:#FFFCFD}
-.order .qr{flex:none;width:92px;height:92px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.order .qr svg{width:100%;height:100%;display:block}
-.order b{display:block;font-size:17px}
-.order span{font-size:15px;color:var(--muted);line-height:1.4}
 .close{position:absolute;top:22px;right:22px;z-index:2;width:54px;height:54px;border-radius:54px;background:var(--sunk);
   display:grid;place-items:center;font-size:26px;line-height:1}
 .close:active{transform:scale(.92)}
@@ -147,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .cats::-webkit-scrollbar{display:none}
   .cat{flex:none;padding:10px 14px;font-size:16px;gap:8px}
   .cat .em{font-size:19px;width:auto}
-  .cat .n,.shopcard{display:none}
+  .cat .n{display:none}
   .main{padding:0 16px 40px}
   .hero{flex-direction:column;align-items:flex-start;padding-top:22px}
   .hero h1{font-size:32px}
@@ -160,7 +150,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .panel{grid-template-columns:1fr;grid-template-rows:42% 1fr;height:100%;border-radius:0}
   .info-scroll{padding:24px 20px 16px}
   .info-p h2{font-size:28px}
-  .order{padding:14px 20px 20px}
 }
 </style>
 </head>
@@ -169,10 +158,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <aside class="side">
     <img class="logo" src="logo.png" alt="Angie's Cupcakes">
     <nav class="cats" id="cats"></nav>
-    <div class="shopcard">
-      <div class="qr" id="qrShop"></div>
-      <div><b>Commandez en ligne</b><span>Scannez pour commander depuis votre téléphone</span></div>
-    </div>
   </aside>
   <main class="main" id="main">
     <header class="hero">
@@ -192,10 +177,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="gal"><div class="slides" id="slides"></div><div class="dots" id="dots"></div></div>
     <div class="info-p">
       <div class="info-scroll" id="detail"></div>
-      <div class="order" id="order">
-        <div class="qr" id="qrItem"></div>
-        <div><b>Envie de la commander ?</b><span>Scannez avec l'appareil photo de votre téléphone, ou demandez-nous au comptoir.</span></div>
-      </div>
     </div>
   </article>
 </div>
@@ -209,9 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-const SHOP_URL = 'https://angiescupcakes77.com';
 const IDLE_CLOSE = 45e3;    // fiche ouverte sans contact -> fermée
 const IDLE_ATTRACT = 90e3;  // plus personne -> écran de veille
 const REFRESH = 30 * 60e3;  // relit menu.json (mis à jour chaque nuit par GitHub)
@@ -222,12 +201,6 @@ const eur = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', curren
 const SUB = { minute: 'Prêt tout de suite, au comptoir', extras: 'Pour personnaliser vos cupcakes' };
 
 let menu = null, version = '';
-
-function qr(el, url) {
-  if (!window.qrcode) { el.parentElement.style.display = 'none'; return; }
-  const q = qrcode(0, 'M'); q.addData(url); q.make();
-  el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-}
 
 function priceLine(it) {
   if (it.quote) return '<b>Sur devis</b>';
@@ -297,7 +270,6 @@ function open(handle) {
     ${it.choices.map((c) => `<div class="block"><h4>${esc(c.name)}${c.values.length > 1 ? ' au choix' : ''}</h4><div class="chips">${c.values.map((v) =>
       `<span class="chip">${esc(v)}</span>`).join('')}</div></div>`).join('')}`;
   $('#detail').scrollTop = 0;
-  qr($('#qrItem'), it.url);
   $('#sheet').classList.add('open');
 }
 function close() { $('#sheet').classList.remove('open'); }
@@ -378,7 +350,6 @@ async function cachePhotos() {
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
-qr($('#qrShop'), SHOP_URL);
 load();
 setInterval(load, REFRESH);
 </script>
