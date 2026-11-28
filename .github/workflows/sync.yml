@@ -1,0 +1,28 @@
+# Chaque nuit : récupère les produits et prix de angiescupcakes77.com et met à jour menu.json.
+# L'iPad relit menu.json toutes les 30 min, donc la carte suit la boutique en ligne toute seule.
+name: Mise à jour de la carte
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 4h30 / 5h30 à Paris
+  workflow_dispatch:        # bouton "Run workflow" pour forcer une mise à jour
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node sync-menu.mjs
+      - name: Commit si la carte a changé
+        run: |
+          git config user.name "carte-bot"
+          git config user.email "carte-bot@users.noreply.github.com"
+          git add menu.json shopify-products.json
+          git diff --cached --quiet || git commit -m "Carte mise à jour depuis la boutique"
+          git push

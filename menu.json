@@ -1,0 +1,1050 @@
+{
+ "updatedAt": "2026-11-28T16:59:27.190Z",
+ "categories": [
+  {
+   "id": "minute",
+   "label": "En vitrine",
+   "emoji": "⚡"
+  },
+  {
+   "id": "bouquets",
+   "label": "Bouquets",
+   "emoji": "💐"
+  },
+  {
+   "id": "numbers",
+   "label": "Number cakes",
+   "emoji": "🔢"
+  },
+  {
+   "id": "boites",
+   "label": "Boîtes",
+   "emoji": "🧁"
+  },
+  {
+   "id": "creations",
+   "label": "Gâteaux & créations",
+   "emoji": "🎂"
+  },
+  {
+   "id": "gourmandises",
+   "label": "Gourmandises",
+   "emoji": "🍪"
+  },
+  {
+   "id": "extras",
+   "label": "Options",
+   "emoji": "🎀"
+  }
+ ],
+ "items": [
+  {
+   "handle": "cookies",
+   "title": "Cookies",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 300,
+   "description": [
+    "Nos cookies maison, généreux et moelleux, préparés à la commande dans notre atelier de Lagny-sur-Marne.",
+    "⚠️ Commande minimum : 4 cookies (toutes saveurs confondues).",
+    "🍪 Disponibles en 4 saveurs : pépites de chocolat, chocolat & peanut butter, chocolat & spéculos, chocolat & pistache (Dubaï)."
+   ],
+   "rows": [
+    {
+     "label": "Pépites de chocolat",
+     "price": 300
+    },
+    {
+     "label": "Pépites de chocolat & peanut butter",
+     "price": 340
+    },
+    {
+     "label": "Pépites de chocolat & spéculos",
+     "price": 340
+    },
+    {
+     "label": "Pépites de chocolat & pistache (Dubaï)",
+     "price": 340
+    }
+   ],
+   "rowsTitle": "Saveur",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0343.jpg?v=1784370096&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cookies"
+  },
+  {
+   "handle": "cupcakes-individuels",
+   "title": "Cupcakes individuels",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 600,
+   "description": [
+    "Un cupcake dans une boîte individuel, vanille ou chocolat, couleur au choix ! Gamme fleurs Classique ou Deluxe. Les boîtes peuvent varier de style ou couleur suivant disponibilité"
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels1.png?v=1779399788&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels2.png?v=1779399790&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cupcakes-individuels"
+  },
+  {
+   "handle": "cinnamon-rolls",
+   "title": "Cinnamon rolls",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 2000,
+   "description": [
+    "Nos cinnamon rolls maison : une pâte briochée moelleuse, roulée à la cannelle.",
+    "Plaque de 6 cinnamon rolls",
+    "Allergènes : gluten (blé), œufs, produits laitiers."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/8BE628A8-1BC7-4F86-A3FE-96CF0909C7CD.jpg?v=1792160782&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cinnamon-rolls"
+  },
+  {
+   "handle": "bouquets-xxl-sur-mesure",
+   "title": "Bouquets XXL sur mesure",
+   "category": "bouquets",
+   "minute": false,
+   "quote": true,
+   "fromPrice": 0,
+   "description": [
+    "Nos magnifiques bouquets de cupcakes XXL jusqu’à 250 cupcakes sur commande aux couleurs de votre thème. Mariages, anniversaires, fiançailles, naissances etc ! Chaque fleur est pochée à la main pour un effet spectaculaire.",
+    "Prix sur devis — contactez-nous pour un devis personnalisé."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image_9342b81b-f789-482c-a6f4-b860a06b7708.webp?v=1779897973&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image_9342b81b-f789-482c-a6f4-b860a06b7708.webp?v=1779897973&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/197F2FF4-6CEA-468C-9B58-4E6A18BE3DE1.jpg?v=1780863824&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouqetxxl.avif?v=1778948829&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_ed5897ebd6154989881c9f33004a5a77_mv2.avif?v=1779463937&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image.webp?v=1779897968&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image_93c26f68-146b-4c74-8a50-b3885968d49c.webp?v=1779897976&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bouquets-xxl-sur-mesure"
+  },
+  {
+   "handle": "bouqcakes-classiques",
+   "title": "Bouqcakes Classiques",
+   "category": "bouquets",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3900,
+   "description": [
+    "Bouqcakes Classiques disponible en 7, 12, 19, 24 et 30 cupcakes avec des fleurs de la gamme Classique. Les cupcakes du bouquet sont ornés de fleurs réalisées avec des douilles standard et russe.  Boîte de transport disponible pour la taille 24 cupcakes."
+   ],
+   "rows": [
+    {
+     "label": "7 cupcakes",
+     "price": 3900
+    },
+    {
+     "label": "12 cupcakes",
+     "price": 6600
+    },
+    {
+     "label": "19 cupcakes",
+     "price": 9900
+    },
+    {
+     "label": "24 cupcakes",
+     "price": 13200
+    },
+    {
+     "label": "30 cupcakes",
+     "price": 16500
+    }
+   ],
+   "rowsTitle": "Taille",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouqetclassique.png?v=1779195171&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouqetclassique.png?v=1779195171&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquetclassique1.png?v=1779195173&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquetclassique2.png?v=1779231607&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/8F86A0CF-A3A4-413E-B681-D256AAF81B0F.jpg?v=1780864203&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/B7DD06D0-1A68-4DEE-B6EC-6AF51965FBAC.jpg?v=1780864203&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/870AF8B5-EFA1-4233-9D0C-B0B31A9EF5C2.jpg?v=1780864203&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bouqcakes-classiques"
+  },
+  {
+   "handle": "bouqcakes-deluxe",
+   "title": "Bouqcakes Deluxe",
+   "category": "bouquets",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 4900,
+   "description": [
+    "Bouqcakes Deluxe disponible en 7, 12, 19, 24,30 et 52 cupcakes et maintenant XXL avec 107 cupcakes avec des fleurs de la gamme Deluxe. ( XXL sur devis ) Des cupcakes avec décoration fleurs en trompe-l'œil ! Chaque fleur est pochée à la main pour un effet \"wow\"vraiment bluffant. L'illusion du bouquet de fleurs est parfaite !",
+    "Si vous souhaitez uniquement des roses deluxes dans votre bouqcake, un supplément est à prévoir. Nous contacter !",
+    "Attention Retrait uniquement en boutique."
+   ],
+   "rows": [
+    {
+     "label": "7 cupcakes",
+     "price": 4900
+    },
+    {
+     "label": "12 cupcakes",
+     "price": 8400
+    },
+    {
+     "label": "19 cupcakes",
+     "price": 13300
+    },
+    {
+     "label": "24 cupcakes",
+     "price": 16800
+    },
+    {
+     "label": "30 cupcakes",
+     "price": 20900
+    },
+    {
+     "label": "52 cupcakes",
+     "price": 39000
+    }
+   ],
+   "rowsTitle": "Taille",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1779149006937-019e3d8a-a6ec-7ee0-962a-323f0be7c4ea.png?v=1779151408&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1779149006937-019e3d8a-a6ec-7ee0-962a-323f0be7c4ea.png?v=1779151408&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1779195153254-019e404a-0bd3-730d-92fc-168cdc880477.png?v=1779195253&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquetdeluxemodif3.png?v=1779231340&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/034C0873-F443-478D-BC8F-460209F5AF0D.jpg?v=1780864471&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/88F6525E-0C20-4956-B18D-1D50F9D94F86.jpg?v=1780864470&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/720B7EA9-BA53-4105-B279-2D3A749DFA32.jpg?v=1780864470&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bouqcakes-deluxe"
+  },
+  {
+   "handle": "bouquets-mini-cupcakes",
+   "title": "Bouquets mini cupcakes",
+   "category": "bouquets",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3000,
+   "description": [
+    "Nos bouquets de cupcakes en version mini cupcakes, une première en France !!",
+    "Plusieurs tailles disponibles, couleurs au choix, en vanille et chocolat (nous indiquer si vous souhaitez un seul parfum).",
+    "Fleurs classiques."
+   ],
+   "rows": [
+    {
+     "label": "Standing 7 mini cupcakes",
+     "price": 3000
+    },
+    {
+     "label": "12 mini cupcakes",
+     "price": 4200
+    },
+    {
+     "label": "19 mini cupcakes",
+     "price": 6500
+    },
+    {
+     "label": "24 mini cupcakes",
+     "price": 8400
+    },
+    {
+     "label": "30 mini cupcakes",
+     "price": 9500
+    },
+    {
+     "label": "60 mini cupcakes",
+     "price": 19200
+    }
+   ],
+   "rowsTitle": "Taille",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquetminicupcakes4.png?v=1779893861&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquetminicupcakes4.png?v=1779893861&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1779194732049-019e4043-54a5-7bf5-afc9-ee31db1d7341.png?v=1779195070&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1779194885338-019e4045-e96e-7ab7-8cc4-1b2ec0da3c08.png?v=1779195092&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/551FF42B-0E91-4C49-9FA1-961793452C09.jpg?v=1780864916&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/29D6214C-CB17-4FEF-956C-F2C7052DDDF6.jpg?v=1780864915&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A032CCBD-1AEA-4D6F-AD43-F22E414C7EF7.jpg?v=1780864916&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bouquets-mini-cupcakes"
+  },
+  {
+   "handle": "gender-reveal",
+   "title": "Gender Reveal",
+   "category": "bouquets",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 700,
+   "description": [
+    "Des cupcakes surprises pour révéler le sexe de votre futur bébé ! La couleur se révèle à l'intérieur. Un moment magique et délicieux à partager avec vos proches."
+   ],
+   "rows": [
+    {
+     "label": "Bouqcake 7 cupcakes",
+     "price": 4200
+    },
+    {
+     "label": "Bouqcake 12 cupcakes",
+     "price": 7200
+    },
+    {
+     "label": "Bouqcake 19 cupcakes",
+     "price": 11000
+    },
+    {
+     "label": "Bouqcake 24 cupcakes",
+     "price": 13900
+    },
+    {
+     "label": "Bouqcake 30 cupcakes",
+     "price": 16900
+    },
+    {
+     "label": "Boîte de 4 cupcakes",
+     "price": 2600
+    },
+    {
+     "label": "Boîte de 6 cupcakes",
+     "price": 3600
+    },
+    {
+     "label": "Boîte de 12 cupcakes",
+     "price": 6600
+    },
+    {
+     "label": "Boîte de 24 cupcakes",
+     "price": 11900
+    },
+    {
+     "label": "Boîte individuelle",
+     "price": 700
+    }
+   ],
+   "rowsTitle": "Format",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/genderreaveal1.png?v=1779312256&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/genderreaveal1.png?v=1779312256&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/genderreaveal2.png?v=1779312256&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/DC766A65-DF11-4EB4-BDB3-44A3B03674BD.jpg?v=1780865875&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/gender-reveal"
+  },
+  {
+   "handle": "number-cupcakes",
+   "title": "Number Cupcakes",
+   "category": "numbers",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3800,
+   "description": [
+    "Vous connaissez les number cake, alors voici nos number cupcakes ! (Possible avec des lettres — nous contacter). Cupcakes taille standard. Fleurs pochées à la main.",
+    "⚠️ Maximum 3 couleurs par number cupcake.",
+    "💡 Vous souhaitez un nombre à 2 chiffres (ex : 30, 18, 21...) ?"
+   ],
+   "rows": [
+    {
+     "label": "0",
+     "price": 5300
+    },
+    {
+     "label": "1",
+     "price": 3800
+    },
+    {
+     "label": "2",
+     "price": 5300
+    },
+    {
+     "label": "3",
+     "price": 4800
+    },
+    {
+     "label": "4",
+     "price": 5300
+    },
+    {
+     "label": "5",
+     "price": 5300
+    },
+    {
+     "label": "6",
+     "price": 6400
+    },
+    {
+     "label": "7",
+     "price": 4400
+    },
+    {
+     "label": "8",
+     "price": 5300
+    },
+    {
+     "label": "9",
+     "price": 6400
+    }
+   ],
+   "rowsTitle": "Chiffre",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakes1.png?v=1779235531&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakes1.png?v=1779235531&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakes2.png?v=1779235531&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakes4.png?v=1779895667&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/4DF9EBFF-A706-411C-ADF6-B8231CF1BAD0.jpg?v=1780865033&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/745F2A8C-8633-4534-849F-EF68F25B7F40.jpg?v=1780865033&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/number-cupcakes"
+  },
+  {
+   "handle": "number-cupcakes-xl-nouveau-2025",
+   "title": "Number Cupcakes XL",
+   "category": "numbers",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 5500,
+   "description": [
+    "Vous connaissez les number cake, alors voici nos number cupcakes ! (Possible avec des lettres — nous contacter). Cupcakes taille standard. Fleurs pochées à la main.",
+    "⚠️ Maximum 3 couleurs par number cupcake.",
+    "💡 Vous souhaitez un nombre à 2 chiffres (ex : 30, 18, 21...) ?"
+   ],
+   "rows": [
+    {
+     "label": "0",
+     "price": 9000
+    },
+    {
+     "label": "1",
+     "price": 5500
+    },
+    {
+     "label": "2",
+     "price": 8200
+    },
+    {
+     "label": "3",
+     "price": 7500
+    },
+    {
+     "label": "4",
+     "price": 8200
+    },
+    {
+     "label": "5",
+     "price": 8200
+    },
+    {
+     "label": "6",
+     "price": 10000
+    },
+    {
+     "label": "7",
+     "price": 7000
+    },
+    {
+     "label": "8",
+     "price": 10000
+    },
+    {
+     "label": "9",
+     "price": 10000
+    }
+   ],
+   "rowsTitle": "Chiffre",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakesxxl2.png?v=1779389892&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakesxxl2.png?v=1779389892&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakesxxl3.png?v=1779915250&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/numbercupcakesxxl.png?v=1779389893&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/EB3DBBC7-5C8B-4127-969A-C48083F8CEF9.jpg?v=1780865150&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/6F57B41A-FB75-4E71-8A91-1DDA3329CDCA.jpg?v=1780865147&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/number-cupcakes-xl-nouveau-2025"
+  },
+  {
+   "handle": "mini-number-cupcakes",
+   "title": "Mini Number Cupcakes",
+   "category": "numbers",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3600,
+   "description": [
+    "Des mini cupcakes en forme de chiffre, parfaits pour les anniversaires ! Fleurs pochées à la main, dans les couleurs de votre choix.",
+    "Pour ajouter un thème , nous demander un devis et disponibilité avant de passer commande.",
+    "Environ 8 à 10 mini cupcakes suivant le chiffre choisi."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/mininumbercupcakes3.jpg?v=1779235557&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/mininumbercupcakes3.jpg?v=1779235557&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/mininumbercupcakes4.png?v=1779894902&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/mininumbercupcakes5.png?v=1779895223&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/mini-number-cupcakes"
+  },
+  {
+   "handle": "mini-bouqcakes",
+   "title": "Mini cupcakes",
+   "category": "boites",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3600,
+   "description": [
+    "De charmants mini bouqcakes, parfaits pour offrir ou pour agrémenter une table. Réalisés à la main avec soin, ils font toujours leur petit effet !",
+    "12 ou 24 mini cupcakes aux couleurs de votre choix"
+   ],
+   "rows": [
+    {
+     "label": "12 mini cupcakes",
+     "price": 3600
+    },
+    {
+     "label": "24 mini cupcakes",
+     "price": 6350
+    }
+   ],
+   "rowsTitle": "Taille",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/minicupcakes.png?v=1779231174&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/minicupcakes.png?v=1779231174&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/minicupcakes2.png?v=1779231175&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/minicupcakes3.png?v=1779231175&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/mini-bouqcakes"
+  },
+  {
+   "handle": "boite-de-cupcakes-fleurs",
+   "title": "Boîte de cupcakes fleurs",
+   "category": "boites",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 2000,
+   "description": [
+    "Une boîte de cupcakes ornés de fleurs pochées à la main, idéale pour offrir ou se faire plaisir. Préparée à la commande avec des ingrédients frais."
+   ],
+   "rows": [
+    {
+     "label": "4 cupcakes fleurs classiques",
+     "price": 2000
+    },
+    {
+     "label": "6 cupcakes fleurs classiques",
+     "price": 3000
+    },
+    {
+     "label": "12 cupcakes fleurs classiques",
+     "price": 5600
+    },
+    {
+     "label": "24 cupcakes fleurs classiques",
+     "price": 10800
+    },
+    {
+     "label": "6 cupcakes fleurs Deluxe",
+     "price": 3900
+    },
+    {
+     "label": "12 cupcakes fleurs Deluxe",
+     "price": 7600
+    },
+    {
+     "label": "24 cupcakes fleurs Deluxe",
+     "price": 15000
+    }
+   ],
+   "rowsTitle": "Format",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/boitedecupcakes2.png?v=1779317135&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/boitedecupcakes2.png?v=1779317135&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/boitedecupcakesfleur1.png?v=1779317135&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/boitedecupcakesfleur3.png?v=1779317135&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/boite-de-cupcakes-fleurs"
+  },
+  {
+   "handle": "palette-24-cupcakes",
+   "title": "Palette 24 cupcakes",
+   "category": "boites",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 10800,
+   "description": [
+    "Une palette de 24 cupcakes aux teintes nude et naturelles, élégante et raffinée. Parfaite pour les mariages, baby showers ou tout événement chic."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/palette24cupcakes1.png?v=1779324037&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/palette24cupcakes1.png?v=1779324037&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/palette24cupcakes2.png?v=1779324036&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/palette24cupcakes3.png?v=1779324037&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/palette-24-cupcakes"
+  },
+  {
+   "handle": "angies-tea-time",
+   "title": "Angie's tea time",
+   "category": "boites",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 2500,
+   "description": [
+    "Une sélection gourmande de cupcakes et pour un vrai moment tea time à l'anglaise. Idéal pour un goûter chic ou un cadeau original. Divers tasses disponible en boutique."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/teamtime1.png?v=1779392831&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/teamtime1.png?v=1779392831&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/teatime2.png?v=1779392831&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/teatime3.png?v=1779392831&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/angies-tea-time"
+  },
+  {
+   "handle": "centre-de-table-deluxe",
+   "title": "Centre de Table Deluxe",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 9500,
+   "description": [
+    "Un magnifique centre de table entièrement réalisé en cupcakes Deluxe. Fleurs pochées à la main pour un effet trompe-l'œil spectaculaire. Idéal pour mariages, baptêmes et grandes réceptions."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/centretabledeluxe2.png?v=1779304503&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/centretabledeluxe2.png?v=1779304503&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/centretabledeluxe3.png?v=1779304504&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/centretabledeluxe1.png?v=1779304503&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/C568F36D-AD57-4FD0-A1F7-01642A503DD3.jpg?v=1780865763&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/7E2B795A-7373-48C8-9DAE-E392DE5ECB00.jpg?v=1780865763&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/centre-de-table-deluxe"
+  },
+  {
+   "handle": "croix-en-cupcakes",
+   "title": "Croix en cupcakes",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 17000,
+   "description": [
+    "Notre croix en cupcakes pour tout vos évènements. Fabriqué avec 24 cupcakes",
+    "Aux couleurs de votre choix",
+    "Retrait à la boutique, pour les demandes de livraison , demandez nous un devis et disponibilité directement"
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/croixcupcakes1.1.png?v=1779390848&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/croixcupcakes1.1.png?v=1779390848&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/5D6A12BC-18D7-4612-881F-4750E9BEAA97.jpg?v=1780656179&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/croixcupcakes1.png?v=1779390847&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A54F3D50-1901-466C-97D8-AEC16D29C0DF.jpg?v=1780656177&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/croix-en-cupcakes"
+  },
+  {
+   "handle": "panier-fleuri-deluxe",
+   "title": "Panier fleuri Deluxe",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 8000,
+   "description": [],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/panierfleurideluxe1.png?v=1779322070&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/panierfleurideluxe1.png?v=1779322070&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/panierfleurideluxe3.png?v=1779322072&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/panierfleurideluxe2.png?v=1779322070&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/panier-fleuri-deluxe"
+  },
+  {
+   "handle": "angies-garden",
+   "title": "Angie's Garden",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 12000,
+   "description": [
+    "Angie's Garden, une création florale unique entièrement réalisée en cupcakes. Un véritable jardin de fleurs pochées à la main, idéal pour les grandes occasions."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/angiesgarden1.png?v=1779373145&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/angiesgarden1.png?v=1779373145&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/angiesgarden2.png?v=1779373145&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/angiesgarden3.png?v=1779373145&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/angies-garden"
+  },
+  {
+   "handle": "bento-cake",
+   "title": "Bento Cake",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 3800,
+   "description": [
+    "Voici notre bento cake 1 personne ! (Enfin il ou elle peut partager 😂)",
+    "Un délicieux gâteau anglais Victoria Sponge vanille garni d'une confiture de fraise et d'un glaçage au beurre. Décoré de fleurs pochées à la main aux couleurs de votre choix.",
+    "⚠️ Maximum 3 couleurs par bento cake."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bento3.png?v=1779398583&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bento3.png?v=1779398583&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bento1.png?v=1779398584&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bento2.png?v=1779398583&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bento-cake"
+  },
+  {
+   "handle": "gateau-dome-minnie-mickey-mouse-reine-des-neiges",
+   "title": "Gâteau Dôme Minnie / Mickey Mouse / Reine des Neiges",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 9400,
+   "description": [
+    "Un gâteau dôme recouvert de fleurs en trompe-l'œil pochées à la main, thème Minnie Mouse, Mickey Mouse ou Reine des Neiges.",
+    "Gâteau dôme 'Victoria sponge' avec une garniture glaçage au beurre et confiture fraise.",
+    "🕐 Commande minimum 5 jours à l'avance pour ce produit."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/dome2.png?v=1779402494&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/dome2.png?v=1779402494&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/dome1.png?v=1779402494&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/dome3_ed50f2e8-5553-4420-aee1-33698adfe152.png?v=1779408096&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/gateau-dome-minnie-mickey-mouse-reine-des-neiges"
+  },
+  {
+   "handle": "gateau-dome-fleurs-12-parts",
+   "title": "Gâteau dôme fleurs 12 parts",
+   "category": "creations",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 12500,
+   "description": [
+    "Gâteau dôme 'Victoria sponge' avec une garniture glaçage au beurre et confiture fraise. 12 parts généreuses. Couleurs au choix, max 3 couleurs."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/domefleur1.png?v=1779411755&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/domefleur1.png?v=1779411755&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/domefleur2.png?v=1779411755&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/domefleur3.png?v=1779411755&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/gateau-dome-fleurs-12-parts"
+  },
+  {
+   "handle": "sables-floraux-flower-biscuits",
+   "title": "Sablés floraux",
+   "category": "gourmandises",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 1500,
+   "description": [
+    "De délicieux sablés en forme de fleurs, décorés à la main avec soin. Parfaits pour offrir ou accompagner vos cupcakes. Une touche florale et gourmande pour toutes les occasions."
+   ],
+   "rows": [
+    {
+     "label": "4 grands sablés",
+     "price": 1500
+    },
+    {
+     "label": "16 moyens sablés",
+     "price": 3200
+    },
+    {
+     "label": "25 mini sablés",
+     "price": 3400
+    }
+   ],
+   "rowsTitle": "Format",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/sablesfloraux1.png?v=1779395077&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/sablesfloraux1.png?v=1779395077&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/sablesfloraux2.png?v=1779395077&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/sablesfloraux3.png?v=1779395077&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/sables-floraux-flower-biscuits"
+  },
+  {
+   "handle": "boite-cadeau-pour-les-bouqcakes-19-cupcakes",
+   "title": "Boîte cadeau pour les bouqcakes 19 ou 24 cupcakes",
+   "category": "extras",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 700,
+   "description": [
+    "Jolie boîte cadeau pour transporter et offrir les bouqcakes taille 19 ou 24 cupcakes",
+    "En blanc avec plusieurs 'vitrines'."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_f9311cdd8815437ea7ca0e224433327b_mv2.avif?v=1779463467&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_f9311cdd8815437ea7ca0e224433327b_mv2.avif?v=1779463467&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_f9311cdd8815437ea7ca0e224433327b_mv2_d81e9151-10d9-4773-a382-ceeed10f29d2.avif?v=1779463578&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/boite-cadeau-pour-les-bouqcakes-19-cupcakes"
+  },
+  {
+   "handle": "boite-cadeau-pour-bouqcakes-7-et-12-cupcakes",
+   "title": "Boîte Cadeau pour Bouqcakes 7 et 12 cupcakes",
+   "category": "extras",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 600,
+   "description": [
+    "Jolie boîte cadeau pour transporter et offrir les Bouqcakes tailles 7 et 12 cupcakes. En blanc avec plusieurs 'vitrines' pour la taille 7 et 12 cupcakes."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_9451508580a04e5fb2f690f9e45241bd_mv2.avif?v=1779463753&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_9451508580a04e5fb2f690f9e45241bd_mv2.avif?v=1779463753&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_9451508580a04e5fb2f690f9e45241bd_mv2_57036f87-1a2d-4d6e-850b-9a3a86191b8c.avif?v=1779463754&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/boite-cadeau-pour-bouqcakes-7-et-12-cupcakes"
+  },
+  {
+   "handle": "paillettes-et-couleurs-metalliques",
+   "title": "Paillettes et couleurs métalliques",
+   "category": "extras",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 250,
+   "description": [
+    "Option paillettes sur vos cupcakes fleurs. Et",
+    "Quantité 1 jusqu'à 8 cupcakes",
+    "Quantité 2 pour 9 à 18 cupcakes"
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_36d779faec5d404d8a321c28740664b9_mv2.avif?v=1779464094&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_36d779faec5d404d8a321c28740664b9_mv2.avif?v=1779464094&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_870e88b5c61049f8abc1a1c015b7a52f_mv2.avif?v=1779464085&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_4af23ee6006e40738a654273490e399b_mv2.avif?v=1779464088&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/paillettes-et-couleurs-metalliques"
+  },
+  {
+   "handle": "garniture-des-cupcakes-confiture-de-la-fabrique",
+   "title": "Garniture des cupcakes : Confiture de la Fabrique",
+   "category": "extras",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 65,
+   "description": [
+    "🍓🍍Découvrez Nos Nouveaux Cupcakes Garnis de Confitures et pâte à tartiner Haut de Gamme !",
+    "En collaboration avec Les Confitures de la Fabrique, Vincennes, Prix d'Excellence 2024, nous avons créé une gamme exclusive de cupcakes garnis de confitures ou pâte à tartiner haut de gamme.",
+    "✨Une Expérience Gourmande Inégalée"
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [
+    {
+     "name": "Garniture",
+     "values": [
+      "Fraise Extra",
+      "Pâte de spéculos faite maison",
+      "Crème de pistache",
+      "Fraise yuzu",
+      "Framboise épépinée",
+      "Trois Agrumes",
+      "Pâte à tartiner Noir noisettes",
+      "Ananas-Passion Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_ab623d4f3ed44f54bf1286d0a3dafc59_mv2.avif?v=1779462901&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_ab623d4f3ed44f54bf1286d0a3dafc59_mv2.avif?v=1779462901&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_f844210a7c404145bba7e3d27c112891_mv2.avif?v=1779462912&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/garniture-des-cupcakes-confiture-de-la-fabrique"
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Angie's Cupcakes · La carte</title>
+<meta name="description" content="La carte d'Angie's Cupcakes, Lagny-sur-Marne.">
+<meta name="theme-color" content="#FFFBF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Angie's">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF7; --surface:#FFFFFF; --sunk:#F6F1F3; --ink:#1E1A2B; --muted:#6E6578; --line:#EDE6EA;
+  --cyan:#19A7E0; --cyan-d:#0C7DB0; --cyan-l:#E5F5FD;
+  --pink:#E0478F; --pink-d:#C42E73; --pink-l:#FDEBF3; --rose:#F6A8CB; --yellow:#F7C431;
+  --green:#16A06A; --green-l:#E3F6EE;
+  --display:'Outfit',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --side:290px;
+}
+/* La carte reste claire, comme la boutique : pas de thème sombre volontairement. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--display);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+img{display:block;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- mise en page ---------- */
+.app{display:grid;grid-template-columns:var(--side) 1fr;height:100dvh}
+.side{position:relative;display:flex;flex-direction:column;padding:28px 22px 22px;
+  padding-left:max(22px,env(safe-area-inset-left));background:var(--surface);border-right:1px solid var(--line);overflow:hidden}
+.side .logo{width:190px;margin:0 auto 26px}
+.cats{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow:auto}
+.cat{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:18px;font-weight:600;font-size:19px;
+  text-align:left;transition:background .25s var(--ease),color .25s var(--ease)}
+.cat .em{font-size:24px;width:30px;text-align:center}
+.cat .n{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted);background:var(--sunk);border-radius:99px;padding:3px 10px}
+.cat.on{background:var(--pink-l);color:var(--pink-d)}
+.cat.on .n{background:var(--pink);color:#fff}
+.shopcard{margin-top:16px;padding:16px;border-radius:20px;background:var(--cyan-l);display:flex;gap:14px;align-items:center}
+.shopcard .qr{flex:none;width:84px;height:84px;background:#fff;border-radius:12px;padding:7px}
+.shopcard .qr svg{width:100%;height:100%;display:block}
+.shopcard b{display:block;font-size:15px;color:var(--cyan-d);margin-bottom:3px}
+.shopcard span{font-size:13px;line-height:1.35;color:var(--ink)}
+
+.main{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:0 34px 60px;padding-right:max(34px,env(safe-area-inset-right));scroll-behavior:smooth}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:34px 0 8px}
+.hero h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--pink)}
+.hero p{color:var(--muted);font-size:17px;margin-top:8px}
+.hero .info{text-align:right;font-size:15px;color:var(--muted);line-height:1.5;white-space:nowrap}
+.hero .info strong{color:var(--ink);font-weight:600}
+
+.sec{padding-top:34px;scroll-margin-top:0}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sec-h h2{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.sec-h small{font-size:16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+
+.card{position:relative;text-align:left;background:var(--surface);border-radius:24px;overflow:hidden;
+  box-shadow:0 1px 0 var(--line),0 8px 24px -14px rgba(30,26,43,.25);transition:transform .25s var(--ease)}
+.card:active{transform:scale(.97)}
+.card .ph{aspect-ratio:1/1;background:var(--sunk);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.card .ph img.ok{opacity:1}
+.card .body{padding:14px 16px 16px}
+.card h3{font-size:19px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.price{font-size:17px;color:var(--muted)}
+.price b{color:var(--pink-d);font-weight:700;font-size:20px}
+.badge{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:99px;
+  background:var(--yellow);color:var(--ink);box-shadow:0 4px 12px -4px rgba(0,0,0,.25)}
+.badge.quote{background:var(--cyan);color:#fff}
+
+/* ---------- fiche produit ---------- */
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:28px;
+  background:rgba(30,26,43,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.sheet.open{opacity:1;pointer-events:auto}
+.panel{position:relative;width:min(1180px,100%);height:min(780px,100%);background:var(--surface);border-radius:32px;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr 1fr;transform:translateY(24px) scale(.98);transition:transform .4s var(--ease)}
+.sheet.open .panel{transform:none}
+.gal{position:relative;background:var(--sunk);min-height:0}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots i{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.6);transition:all .3s var(--ease)}
+.dots i.on{width:26px;background:#fff}
+.info-p{display:flex;flex-direction:column;min-height:0}
+.info-scroll{flex:1;overflow-y:auto;padding:38px 38px 20px}
+.info-p h2{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.05;padding-right:56px}
+.info-p .from{margin-top:10px;font-size:19px;color:var(--muted)}
+.info-p .from b{color:var(--pink-d);font-size:24px}
+.desc{margin-top:18px;font-size:17px;line-height:1.55;color:#3d3647}
+.desc p+p{margin-top:8px}
+.block{margin-top:24px}
+.block h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.rows{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;font-size:18px}
+.row+.row{border-top:1px solid var(--line)}
+.row:nth-child(even){background:#FFFAFC}
+.row b{font-weight:700;color:var(--pink-d);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:99px;background:var(--cyan-l);color:var(--cyan-d);font-weight:600;font-size:16px}
+.order{display:flex;gap:16px;align-items:center;padding:18px 38px 24px;border-top:1px solid var(--line);background:#FFFCFD}
+.order .qr{flex:none;width:92px;height:92px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.order .qr svg{width:100%;height:100%;display:block}
+.order b{display:block;font-size:17px}
+.order span{font-size:15px;color:var(--muted);line-height:1.4}
+.close{position:absolute;top:22px;right:22px;z-index:2;width:54px;height:54px;border-radius:54px;background:var(--sunk);
+  display:grid;place-items:center;font-size:26px;line-height:1}
+.close:active{transform:scale(.92)}
+
+/* ---------- écran de veille ---------- */
+.attract{position:fixed;inset:0;z-index:40;background:#1E1A2B;opacity:0;pointer-events:none;transition:opacity .8s var(--ease)}
+.attract.on{opacity:1;pointer-events:auto}
+.attract .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.08)}
+.attract .bg.show{opacity:.9;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.attract .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,26,43,.05) 30%,rgba(30,26,43,.75))}
+.attract .txt{position:absolute;left:0;right:0;bottom:7vh;text-align:center;color:#fff}
+.attract .txt .lg{width:300px;margin:0 auto 22px;background:rgba(255,251,247,.94);border-radius:28px;padding:18px 26px}
+.attract .txt h2{font-size:42px;font-weight:800;letter-spacing:-.02em}
+.attract .txt h2 em{font-family:var(--serif);font-weight:600;color:var(--rose)}
+.attract .txt p{margin-top:16px;font-size:20px;font-weight:600;display:inline-flex;align-items:center;gap:10px;
+  background:var(--pink);padding:12px 24px;border-radius:99px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+.empty{padding:120px 20px;text-align:center;color:var(--muted);font-size:18px}
+
+/* ---------- portrait / petits écrans ---------- */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{flex-direction:row;align-items:center;gap:14px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .side .logo{width:96px;margin:0}
+  .cats{flex-direction:row;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:none;padding:10px 14px;font-size:16px;gap:8px}
+  .cat .em{font-size:19px;width:auto}
+  .cat .n,.shopcard{display:none}
+  .main{padding:0 16px 40px}
+  .hero{flex-direction:column;align-items:flex-start;padding-top:22px}
+  .hero h1{font-size:32px}
+  .sec-h{flex-wrap:wrap;gap:4px 12px}
+  .sec-h h2{font-size:24px}
+  .hero .info{text-align:left;white-space:normal}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .card h3{font-size:16px}
+  .sheet{padding:0}
+  .panel{grid-template-columns:1fr;grid-template-rows:42% 1fr;height:100%;border-radius:0}
+  .info-scroll{padding:24px 20px 16px}
+  .info-p h2{font-size:28px}
+  .order{padding:14px 20px 20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <img class="logo" src="logo.png" alt="Angie's Cupcakes">
+    <nav class="cats" id="cats"></nav>
+    <div class="shopcard">
+      <div class="qr" id="qrShop"></div>
+      <div><b>Commandez en ligne</b><span>Scannez pour commander depuis votre téléphone</span></div>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <header class="hero">
+      <div>
+        <h1>Notre <em>carte</em></h1>
+        <p>Touchez une création pour voir les tailles, les parfums et les prix.</p>
+      </div>
+      <div class="info"><strong>Fait main à Lagny-sur-Marne</strong><br>Sur commande : 48 h à l'avance</div>
+    </header>
+    <div id="sections"><div class="empty">Chargement de la carte…</div></div>
+  </main>
+</div>
+
+<div class="sheet" id="sheet">
+  <article class="panel" id="panel">
+    <button class="close" id="close" aria-label="Fermer">✕</button>
+    <div class="gal"><div class="slides" id="slides"></div><div class="dots" id="dots"></div></div>
+    <div class="info-p">
+      <div class="info-scroll" id="detail"></div>
+      <div class="order" id="order">
+        <div class="qr" id="qrItem"></div>
+        <div><b>Envie de la commander ?</b><span>Scannez avec l'appareil photo de votre téléphone, ou demandez-nous au comptoir.</span></div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="attract" id="attract">
+  <div class="bg"></div><div class="bg"></div><div class="veil"></div>
+  <div class="txt">
+    <img class="lg" src="logo.png" alt="">
+    <h2>Des cupcakes <em>en bouquets</em>, faits main</h2>
+    <p>👆 Touchez l'écran pour voir la carte</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const SHOP_URL = 'https://angiescupcakes77.com';
+const IDLE_CLOSE = 45e3;    // fiche ouverte sans contact -> fermée
+const IDLE_ATTRACT = 90e3;  // plus personne -> écran de veille
+const REFRESH = 30 * 60e3;  // relit menu.json (mis à jour chaque nuit par GitHub)
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const eur = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
+const SUB = { minute: 'Prêt tout de suite, au comptoir', extras: 'Pour personnaliser vos cupcakes' };
+
+let menu = null, version = '';
+
+function qr(el, url) {
+  if (!window.qrcode) { el.parentElement.style.display = 'none'; return; }
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+}
+
+function priceLine(it) {
+  if (it.quote) return '<b>Sur devis</b>';
+  const multi = it.rows.length > 1;
+  return (multi ? 'dès ' : '') + '<b>' + eur(it.fromPrice) + '</b>';
+}
+
+function render() {
+  const cats = menu.categories.map((c) => ({ ...c, items: menu.items.filter((i) => i.category === c.id) })).filter((c) => c.items.length);
+  $('#cats').innerHTML = cats.map((c) =>
+    `<button class="cat" data-cat="${c.id}"><span class="em">${c.emoji}</span>${esc(c.label)}<span class="n">${c.items.length}</span></button>`).join('');
+  $('#sections').innerHTML = cats.map((c) => `
+    <section class="sec" id="s-${c.id}">
+      <div class="sec-h"><h2>${c.emoji} ${esc(c.label)}</h2>${SUB[c.id] ? `<small>${SUB[c.id]}</small>` : ''}</div>
+      <div class="grid">${c.items.map((it) => `
+        <button class="card" data-h="${it.handle}">
+          ${it.minute ? '<span class="badge">⚡ En vitrine</span>' : it.quote ? '<span class="badge quote">Sur devis</span>' : ''}
+          <div class="ph">${it.image ? `<img src="${it.image}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : ''}</div>
+          <div class="body"><h3>${esc(it.title)}</h3><div class="price">${priceLine(it)}</div></div>
+        </button>`).join('')}
+      </div>
+    </section>`).join('');
+  observeSections();
+}
+
+// Catégorie surlignée = section visible
+let io;
+function observeSections() {
+  io?.disconnect();
+  io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) setActive(e.target.id.slice(2));
+  }, { root: $('#main'), rootMargin: '-15% 0px -70% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+}
+function setActive(id) {
+  document.querySelectorAll('.cat').forEach((b) => {
+    const on = b.dataset.cat === id;
+    b.classList.toggle('on', on);
+    if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+}
+
+$('#cats').addEventListener('click', (e) => {
+  const b = e.target.closest('.cat'); if (!b) return;
+  const s = $('#s-' + b.dataset.cat);
+  $('#main').scrollTo({ top: s.offsetTop - 8, behavior: 'smooth' });
+  setActive(b.dataset.cat);
+});
+
+// ---------- fiche produit ----------
+$('#sections').addEventListener('click', (e) => {
+  const c = e.target.closest('.card'); if (c) open(c.dataset.h);
+});
+function open(handle) {
+  const it = menu.items.find((i) => i.handle === handle); if (!it) return;
+  const imgs = it.images.length ? it.images : [it.image].filter(Boolean);
+  $('#slides').innerHTML = imgs.map((s) => `<img src="${s}" alt="" decoding="async">`).join('');
+  $('#slides').scrollLeft = 0;
+  $('#dots').innerHTML = imgs.length > 1 ? imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+  const single = !it.quote && it.rows.length <= 1;
+  $('#detail').innerHTML = `
+    <h2>${esc(it.title)}</h2>
+    <div class="from">${it.quote ? '<b>Sur devis</b> · demandez-nous au comptoir' : single ? '<b>' + eur(it.rows[0]?.price ?? it.fromPrice) + '</b>' : 'à partir de <b>' + eur(it.fromPrice) + '</b>'}</div>
+    ${it.description.length ? `<div class="desc">${it.description.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+    ${it.rows.length > 1 ? `<div class="block"><h4>${esc(it.rowsTitle || "Prix")}</h4><div class="rows">${it.rows.map((r) =>
+      `<div class="row"><span>${esc(r.label)}</span><b>${eur(r.price)}</b></div>`).join('')}</div></div>` : ''}
+    ${it.choices.map((c) => `<div class="block"><h4>${esc(c.name)}${c.values.length > 1 ? ' au choix' : ''}</h4><div class="chips">${c.values.map((v) =>
+      `<span class="chip">${esc(v)}</span>`).join('')}</div></div>`).join('')}`;
+  $('#detail').scrollTop = 0;
+  qr($('#qrItem'), it.url);
+  $('#sheet').classList.add('open');
+}
+function close() { $('#sheet').classList.remove('open'); }
+$('#close').addEventListener('click', close);
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') close(); });
+$('#slides').addEventListener('scroll', () => {
+  const s = $('#slides'), i = Math.round(s.scrollLeft / s.clientWidth);
+  document.querySelectorAll('#dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}, { passive: true });
+
+// ---------- inactivité & écran de veille ----------
+let last = Date.now(), attractTimer = null, slide = 0;
+const poke = () => { last = Date.now(); };
+['pointerdown', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, poke, { passive: true, capture: true }));
+$('#main').addEventListener('scroll', poke, { passive: true });
+setInterval(() => {
+  const idle = Date.now() - last;
+  if (idle > IDLE_CLOSE && $('#sheet').classList.contains('open')) close();
+  if (idle > IDLE_ATTRACT && menu && !$('#attract').classList.contains('on')) startAttract();
+}, 2000);
+
+function startAttract() {
+  close();
+  $('#main').scrollTo({ top: 0 });
+  const pics = menu.items.filter((i) => i.image).map((i) => i.images[0] || i.image);
+  const bgs = document.querySelectorAll('#attract .bg');
+  const next = () => {
+    const el = bgs[slide % 2], other = bgs[(slide + 1) % 2];
+    const src = pics[Math.floor(Math.random() * pics.length)];
+    const im = new Image();
+    im.onload = () => {
+      el.style.backgroundImage = `url("${src}")`;
+      el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+      other.classList.remove('show');
+    };
+    im.src = src; slide++;
+  };
+  next(); attractTimer = setInterval(next, 7000);
+  $('#attract').classList.add('on');
+}
+function stopAttract() {
+  clearInterval(attractTimer);
+  $('#attract').classList.remove('on');
+  setTimeout(() => document.querySelectorAll('#attract .bg').forEach((b) => b.classList.remove('show')), 800);
+}
+// Le toucher qui réveille l'écran ne doit pas ouvrir une fiche derrière
+$('#attract').addEventListener('click', (e) => { e.stopPropagation(); stopAttract(); });
+
+// Pas de zoom au pincement / double-tap sur l'iPad
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('dblclick', (e) => e.preventDefault());
+
+// Garde l'écran allumé quand c'est possible (Safari 16.4+)
+async function keepAwake() { try { await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && keepAwake());
+keepAwake();
+
+// ---------- données ----------
+async function load() {
+  try {
+    const res = await fetch('menu.json?t=' + Date.now(), { cache: 'no-store' });
+    const m = await res.json();
+    if (m.updatedAt === version) return;
+    if (menu && $('#sheet').classList.contains('open')) return; // on attend que la fiche soit fermée
+    menu = m; version = m.updatedAt;
+    render();
+  } catch (e) {
+    if (!menu) $('#sections').innerHTML = '<div class="empty">Impossible de charger la carte. Vérifiez le Wi-Fi de l\'iPad.</div>';
+  }
+}
+qr($('#qrShop'), SHOP_URL);
+load();
+setInterval(load, REFRESH);
+</script>
+</body>
+</html>

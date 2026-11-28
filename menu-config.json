@@ -1,0 +1,82 @@
+{
+  "shop": {
+    "domain": "angiescupcakes77.com",
+    "collection": "tous-nos-cupcakes"
+  },
+  "categories": [
+    {
+      "id": "minute",
+      "label": "En vitrine",
+      "emoji": "⚡"
+    },
+    {
+      "id": "bouquets",
+      "label": "Bouquets",
+      "emoji": "💐"
+    },
+    {
+      "id": "numbers",
+      "label": "Number cakes",
+      "emoji": "🔢"
+    },
+    {
+      "id": "boites",
+      "label": "Boîtes",
+      "emoji": "🧁"
+    },
+    {
+      "id": "creations",
+      "label": "Gâteaux & créations",
+      "emoji": "🎂"
+    },
+    {
+      "id": "gourmandises",
+      "label": "Gourmandises",
+      "emoji": "🍪"
+    },
+    {
+      "id": "extras",
+      "label": "Options",
+      "emoji": "🎀"
+    }
+  ],
+  "categoryOf": {
+    "bouqcakes-classiques": "bouquets",
+    "bouqcakes-deluxe": "bouquets",
+    "bouquets-mini-cupcakes": "bouquets",
+    "bouquet-de-tulipes": "bouquets",
+    "bouquets-xxl-sur-mesure": "bouquets",
+    "gender-reveal": "bouquets",
+    "number-cupcakes": "numbers",
+    "number-cupcakes-xl-nouveau-2025": "numbers",
+    "mini-number-cupcakes": "numbers",
+    "boite-de-cupcakes-fleurs": "boites",
+    "mini-bouqcakes": "boites",
+    "palette-24-cupcakes": "boites",
+    "angies-tea-time": "boites",
+    "cupcakes-individuels": "minute",
+    "cookies": "minute",
+    "cinnamon-rolls": "minute",
+    "centre-de-table-deluxe": "creations",
+    "croix-en-cupcakes": "creations",
+    "panier-fleuri-deluxe": "creations",
+    "angies-garden": "creations",
+    "gateau-dome-minnie-mickey-mouse-reine-des-neiges": "creations",
+    "gateau-dome-fleurs-12-parts": "creations",
+    "bento-cake": "creations",
+    "sables-floraux-flower-biscuits": "gourmandises",
+    "boite-cadeau-pour-les-bouqcakes-19-cupcakes": "extras",
+    "boite-cadeau-pour-bouqcakes-7-et-12-cupcakes": "extras",
+    "paillettes-et-couleurs-metalliques": "extras",
+    "garniture-des-cupcakes-confiture-de-la-fabrique": "extras"
+  },
+  "minuteProducts": [
+    "cupcakes-individuels",
+    "cookies",
+    "cinnamon-rolls"
+  ],
+  "quoteOnly": [
+    "bouquets-xxl-sur-mesure"
+  ],
+  "hidden": []
+}
