@@ -1,11 +1,6 @@
 {
- "updatedAt": "2026-11-28T16:59:27.190Z",
+ "updatedAt": "2026-11-28T17:48:58.134Z",
  "categories": [
-  {
-   "id": "minute",
-   "label": "En vitrine",
-   "emoji": "⚡"
-  },
   {
    "id": "bouquets",
    "label": "Bouquets",
@@ -35,91 +30,14 @@
    "id": "extras",
    "label": "Options",
    "emoji": "🎀"
+  },
+  {
+   "id": "minute",
+   "label": "En vitrine",
+   "emoji": "⚡"
   }
  ],
  "items": [
-  {
-   "handle": "cookies",
-   "title": "Cookies",
-   "category": "minute",
-   "minute": true,
-   "quote": false,
-   "fromPrice": 300,
-   "description": [
-    "Nos cookies maison, généreux et moelleux, préparés à la commande dans notre atelier de Lagny-sur-Marne.",
-    "⚠️ Commande minimum : 4 cookies (toutes saveurs confondues).",
-    "🍪 Disponibles en 4 saveurs : pépites de chocolat, chocolat & peanut butter, chocolat & spéculos, chocolat & pistache (Dubaï)."
-   ],
-   "rows": [
-    {
-     "label": "Pépites de chocolat",
-     "price": 300
-    },
-    {
-     "label": "Pépites de chocolat & peanut butter",
-     "price": 340
-    },
-    {
-     "label": "Pépites de chocolat & spéculos",
-     "price": 340
-    },
-    {
-     "label": "Pépites de chocolat & pistache (Dubaï)",
-     "price": 340
-    }
-   ],
-   "rowsTitle": "Saveur",
-   "choices": [],
-   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=700",
-   "images": [
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=1200",
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0343.jpg?v=1784370096&width=1200"
-   ],
-   "url": "https://angiescupcakes77.com/products/cookies"
-  },
-  {
-   "handle": "cupcakes-individuels",
-   "title": "Cupcakes individuels",
-   "category": "minute",
-   "minute": true,
-   "quote": false,
-   "fromPrice": 600,
-   "description": [
-    "Un cupcake dans une boîte individuel, vanille ou chocolat, couleur au choix ! Gamme fleurs Classique ou Deluxe. Les boîtes peuvent varier de style ou couleur suivant disponibilité"
-   ],
-   "rows": [],
-   "rowsTitle": "",
-   "choices": [],
-   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=700",
-   "images": [
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=1200",
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels1.png?v=1779399788&width=1200",
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels2.png?v=1779399790&width=1200"
-   ],
-   "url": "https://angiescupcakes77.com/products/cupcakes-individuels"
-  },
-  {
-   "handle": "cinnamon-rolls",
-   "title": "Cinnamon rolls",
-   "category": "minute",
-   "minute": true,
-   "quote": false,
-   "fromPrice": 2000,
-   "description": [
-    "Nos cinnamon rolls maison : une pâte briochée moelleuse, roulée à la cannelle.",
-    "Plaque de 6 cinnamon rolls",
-    "Allergènes : gluten (blé), œufs, produits laitiers."
-   ],
-   "rows": [],
-   "rowsTitle": "",
-   "choices": [],
-   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=700",
-   "images": [
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=1200",
-    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/8BE628A8-1BC7-4F86-A3FE-96CF0909C7CD.jpg?v=1792160782&width=1200"
-   ],
-   "url": "https://angiescupcakes77.com/products/cinnamon-rolls"
-  },
   {
    "handle": "bouquets-xxl-sur-mesure",
    "title": "Bouquets XXL sur mesure",
@@ -1045,6 +963,88 @@
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/1b325c_f844210a7c404145bba7e3d27c112891_mv2.avif?v=1779462912&width=1200"
    ],
    "url": "https://angiescupcakes77.com/products/garniture-des-cupcakes-confiture-de-la-fabrique"
+  },
+  {
+   "handle": "cookies",
+   "title": "Cookies",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 300,
+   "description": [
+    "Nos cookies maison, généreux et moelleux, préparés à la commande dans notre atelier de Lagny-sur-Marne.",
+    "⚠️ Commande minimum : 4 cookies (toutes saveurs confondues).",
+    "🍪 Disponibles en 4 saveurs : pépites de chocolat, chocolat & peanut butter, chocolat & spéculos, chocolat & pistache (Dubaï)."
+   ],
+   "rows": [
+    {
+     "label": "Pépites de chocolat",
+     "price": 300
+    },
+    {
+     "label": "Pépites de chocolat & peanut butter",
+     "price": 340
+    },
+    {
+     "label": "Pépites de chocolat & spéculos",
+     "price": 340
+    },
+    {
+     "label": "Pépites de chocolat & pistache (Dubaï)",
+     "price": 340
+    }
+   ],
+   "rowsTitle": "Saveur",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0404.heic?v=1784370098&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/IMG-0343.jpg?v=1784370096&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cookies"
+  },
+  {
+   "handle": "cupcakes-individuels",
+   "title": "Cupcakes individuels",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 600,
+   "description": [
+    "Un cupcake dans une boîte individuel, vanille ou chocolat, couleur au choix ! Gamme fleurs Classique ou Deluxe. Les boîtes peuvent varier de style ou couleur suivant disponibilité"
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels3.png?v=1779399788&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels1.png?v=1779399788&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/cupcakesindividuels2.png?v=1779399790&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cupcakes-individuels"
+  },
+  {
+   "handle": "cinnamon-rolls",
+   "title": "Cinnamon rolls",
+   "category": "minute",
+   "minute": true,
+   "quote": false,
+   "fromPrice": 2000,
+   "description": [
+    "Nos cinnamon rolls maison : une pâte briochée moelleuse, roulée à la cannelle.",
+    "Plaque de 6 cinnamon rolls",
+    "Allergènes : gluten (blé), œufs, produits laitiers."
+   ],
+   "rows": [],
+   "rowsTitle": "",
+   "choices": [],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/A1927171-BC46-4A5F-86FD-58593AB0DB8B.jpg?v=1792160782&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/8BE628A8-1BC7-4F86-A3FE-96CF0909C7CD.jpg?v=1792160782&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/cinnamon-rolls"
   }
  ]
 }

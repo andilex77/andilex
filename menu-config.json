@@ -5,11 +5,6 @@
   },
   "categories": [
     {
-      "id": "minute",
-      "label": "En vitrine",
-      "emoji": "⚡"
-    },
-    {
       "id": "bouquets",
       "label": "Bouquets",
       "emoji": "💐"
@@ -38,6 +33,11 @@
       "id": "extras",
       "label": "Options",
       "emoji": "🎀"
+    },
+    {
+      "id": "minute",
+      "label": "En vitrine",
+      "emoji": "⚡"
     }
   ],
   "categoryOf": {

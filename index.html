@@ -285,6 +285,11 @@ let last = Date.now(), attractTimer = null, slide = 0;
 const poke = () => { last = Date.now(); };
 ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, poke, { passive: true, capture: true }));
 $('#main').addEventListener('scroll', poke, { passive: true });
+// Tout en bas, la dernière section (courte) n'atteint jamais le haut de l'écran : on la surligne quand même
+$('#main').addEventListener('scroll', () => {
+  const m = $('#main');
+  if (m.scrollTop + m.clientHeight >= m.scrollHeight - 4) setActive(menu.categories.filter((c) => $('#s-' + c.id)).at(-1).id);
+}, { passive: true });
 setInterval(() => {
   const idle = Date.now() - last;
   if (idle > IDLE_CLOSE && $('#sheet').classList.contains('open')) close();

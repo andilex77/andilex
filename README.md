@@ -4,7 +4,7 @@ Site statique, hébergé gratuitement sur GitHub Pages.
 
 ## Ce que ça fait
 - La carte complète avec photos, tailles, parfums et prix, reprise de **angiescupcakes77.com**.
-- Une catégorie **« En vitrine »** en tête (cookies, cupcakes individuels, cinnamon rolls).
+- Une catégorie **« En vitrine »** en fin de carte (cookies, cupcakes individuels, cinnamon rolls).
 - Touchez un produit pour ouvrir sa fiche : photos à faire défiler, tableau des prix, parfums au choix.
 - Sans contact pendant 45 s, la fiche se ferme. Au bout de 90 s, un **écran de veille** fait défiler les photos (« Touchez l'écran pour voir la carte »).
 - **Marche sans Wi-Fi** : après la première ouverture, la carte et toutes les photos sont gardées sur l'iPad.
