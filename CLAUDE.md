@@ -1,0 +1,36 @@
+# Carte iPad — Angie's Cupcakes
+
+Menu affiché sur l'iPad du comptoir de la boutique (Lagny-sur-Marne). Site statique sur GitHub Pages :
+https://andilex77.github.io/andilex/ — dépôt github.com/andilex77/andilex, branche `main`.
+
+La personne qui écrit est souvent **Angie (la gérante), pas une développeuse** : réponds en français simple,
+sans jargon, fais le travail sans poser de questions techniques, et confirme à la fin ce qui a changé sur la carte.
+
+## « Mets ces photos sur le menu, dans <catégorie> »
+Les photos ajoutées à la main vont dans les **occasions** (Mariage, Anniversaire enfant, Entreprise,
+Saint-Valentin, Fête des mères, Halloween, Noël, Cactus et succulentes…).
+1. Chaque occasion = un dossier `occasions/<Nom exact>/` (le nom du dossier est le titre affiché).
+   Retrouve le dossier même si le nom est approximatif (« noel » → `Noël`, « st valentin » → `Saint-Valentin`).
+   Occasion qui n'existe pas encore → crée le dossier avec un nom propre (ex. `Baptême`).
+2. Copie les fichiers photo dans ce dossier, nommés à la suite des existants (`05.jpg`, `06.jpg`…).
+   « En photo principale » → nomme-la `00.jpg` (la 1re par ordre de nom est celle de la carte).
+   Si tu vois une photo dans la conversation mais n'as **pas de fichier** à copier, demande d'envoyer la photo
+   comme pièce jointe / fichier plutôt que d'en recréer une.
+3. Commit + push sur `main`. Pas besoin de réduire les photos ni de toucher `menu.json` : l'Action GitHub
+   « Mise à jour de la carte » les redresse, les réduit (`prepare-photos.mjs`) et reconstruit le menu
+   (`sync-menu.mjs`). En ligne 1 à 2 min après ; l'iPad se met à jour tout seul (rouvrir la carte pour forcer).
+4. Si le push sur `main` est refusé (session dans le cloud), pousse sur une branche, ouvre une pull request
+   et fusionne-la si tu en as le droit ; sinon explique simplement à Angie qu'il faut demander à son fils
+   de valider la proposition sur GitHub.
+
+Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasion : `occasionText` dans
+`menu-config.json` (`{"Mariage": "…"}`). Ordre des occasions : `occasionsOrder`.
+
+## Le reste de la carte
+- Produits, prix, photos produits : viennent de la boutique Shopify **angiescupcakes77.com**, synchro chaque nuit.
+  Pour les changer, c'est sur Shopify, pas ici. Un nouveau produit Shopify doit recevoir une catégorie dans
+  `menu-config.json` → `categoryOf`, sinon il n'apparaît pas.
+- Ordre des catégories voulu : Bouquets, Number cakes, Boîtes, Gâteaux & créations, Gourmandises, Occasions,
+  Options, **En vitrine en dernier**. Pas de QR codes (retirés à la demande).
+- Page `photos.html` : alternative sans Claude pour ajouter des photos via le site GitHub.
+- Test local : `node sync-menu.mjs --offline` puis servir le dossier (ex. `npx http-server -p 5470`).
