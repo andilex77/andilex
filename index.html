@@ -245,7 +245,7 @@ function render() {
       <div class="grid">${c.items.map((it) => `
         <button class="card" data-h="${it.handle}">
           ${it.minute ? '<span class="badge">⚡ En vitrine</span>' : it.quote ? '<span class="badge quote">Sur devis</span>' : ''}
-          <div class="ph">${it.image ? `<img src="${it.image}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : ''}</div>
+          <div class="ph">${it.image ? `<img src="${it.image}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : ''}</div>
           <div class="body"><h3>${esc(it.title)}</h3><div class="price">${priceLine(it)}</div></div>
         </button>`).join('')}
       </div>
@@ -284,7 +284,7 @@ $('#sections').addEventListener('click', (e) => {
 function open(handle) {
   const it = menu.items.find((i) => i.handle === handle); if (!it) return;
   const imgs = it.images.length ? it.images : [it.image].filter(Boolean);
-  $('#slides').innerHTML = imgs.map((s) => `<img src="${s}" alt="" decoding="async">`).join('');
+  $('#slides').innerHTML = imgs.map((s) => `<img src="${s}" alt="" crossorigin="anonymous" decoding="async">`).join('');
   $('#slides').scrollLeft = 0;
   $('#dots').innerHTML = imgs.length > 1 ? imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
   const single = !it.quote && it.rows.length <= 1;
@@ -333,7 +333,7 @@ function startAttract() {
       el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
       other.classList.remove('show');
     };
-    im.src = src; slide++;
+    im.crossOrigin = 'anonymous'; im.src = src; slide++;
   };
   next(); attractTimer = setInterval(next, 7000);
   $('#attract').classList.add('on');
@@ -364,10 +364,20 @@ async function load() {
     if (menu && $('#sheet').classList.contains('open')) return; // on attend que la fiche soit fermée
     menu = m; version = m.updatedAt;
     render();
+    cachePhotos();
   } catch (e) {
     if (!menu) $('#sections').innerHTML = '<div class="empty">Impossible de charger la carte. Vérifiez le Wi-Fi de l\'iPad.</div>';
   }
 }
+// Mode hors ligne : toutes les photos sont gardées sur l'iPad (voir sw.js)
+async function cachePhotos() {
+  if (!('serviceWorker' in navigator)) return;
+  const reg = await navigator.serviceWorker.ready;
+  const urls = [...new Set(menu.items.flatMap((i) => [i.image, ...i.images]).filter(Boolean))];
+  reg.active?.postMessage({ type: 'photos', urls });
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
 qr($('#qrShop'), SHOP_URL);
 load();
 setInterval(load, REFRESH);

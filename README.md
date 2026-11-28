@@ -7,6 +7,7 @@ Site statique, hébergé gratuitement sur GitHub Pages.
 - Une catégorie **« En vitrine »** en tête (cookies, cupcakes individuels, cinnamon rolls).
 - Touchez un produit pour ouvrir sa fiche : photos à faire défiler, tableau des prix, et un **QR code** pour le commander depuis son téléphone.
 - Sans contact pendant 45 s, la fiche se ferme. Au bout de 90 s, un **écran de veille** fait défiler les photos (« Touchez l'écran pour voir la carte »).
+- **Marche sans Wi-Fi** : après la première ouverture, la carte et toutes les photos sont gardées sur l'iPad.
 - **Mise à jour automatique** : chaque nuit, GitHub relit la boutique en ligne et met à jour `menu.json`. L'iPad recharge la carte toutes les 30 min. Si vous changez un prix ou ajoutez un produit sur Shopify, il apparaît le lendemain matin, sans rien toucher.
 
 ## Installer sur l'iPad
