@@ -30,6 +30,11 @@
       "emoji": "🍪"
     },
     {
+      "id": "occasions",
+      "label": "Occasions",
+      "emoji": "🎉"
+    },
+    {
       "id": "extras",
       "label": "Options",
       "emoji": "🎀"
@@ -78,5 +83,85 @@
   "quoteOnly": [
     "bouquets-xxl-sur-mesure"
   ],
-  "hidden": []
+  "hidden": [],
+  "occasions": [
+    {
+      "handle": "mariage",
+      "title": "Mariage",
+      "images": [
+        "occasions/mariage0.jpg",
+        "occasions/mariage1.jpg",
+        "occasions/mariage2.jpg",
+        "occasions/mariage.jpg"
+      ]
+    },
+    {
+      "handle": "anniversaire-enfant",
+      "title": "Anniversaire enfant",
+      "images": [
+        "occasions/anniversaire_enfant.jpg",
+        "occasions/anniversaire_enfant1.jpg",
+        "occasions/anniversaire_enfant2.jpg",
+        "occasions/anniversaire_enfant3.jpg"
+      ]
+    },
+    {
+      "handle": "entreprise",
+      "title": "Entreprise",
+      "images": [
+        "occasions/entreprise.jpg",
+        "occasions/entreprise1.jpg",
+        "occasions/entreprise2.jpg",
+        "occasions/entreprise3.jpg"
+      ]
+    },
+    {
+      "handle": "saint-valentin",
+      "title": "Saint-Valentin",
+      "images": [
+        "occasions/stvalentin.jpg",
+        "occasions/stvalentin1.jpg",
+        "occasions/stvalentin2.jpg"
+      ]
+    },
+    {
+      "handle": "fete-des-meres",
+      "title": "Fête des mères",
+      "images": [
+        "occasions/fete_des_meres.jpg",
+        "occasions/fete_des_meres1.jpg",
+        "occasions/fete_des_meres2.jpg",
+        "occasions/fete_des_meres3.jpg"
+      ]
+    },
+    {
+      "handle": "halloween",
+      "title": "Halloween",
+      "images": [
+        "occasions/halloween.jpg",
+        "occasions/halloween1.jpg",
+        "occasions/halloween2.jpg",
+        "occasions/halloween3.jpg"
+      ]
+    },
+    {
+      "handle": "noel",
+      "title": "Noël",
+      "images": [
+        "occasions/noel.jpg",
+        "occasions/noel1.jpg",
+        "occasions/noel2.jpg",
+        "occasions/noel3.jpg"
+      ]
+    },
+    {
+      "handle": "cactus-succulentes",
+      "title": "Cactus et succulentes",
+      "images": [
+        "occasions/cactus_et_succulentes.jpg",
+        "occasions/cactus_et_succulentes1.jpg",
+        "occasions/cactus_et_succulentes2.jpg"
+      ]
+    }
+  ]
 }

@@ -6,6 +6,7 @@ Site statique, hébergé gratuitement sur GitHub Pages.
 - La carte complète avec photos, tailles, parfums et prix, reprise de **angiescupcakes77.com**.
 - Une catégorie **« En vitrine »** en fin de carte (cookies, cupcakes individuels, cinnamon rolls).
 - Touchez un produit pour ouvrir sa fiche : photos à faire défiler, tableau des prix, parfums au choix.
+- Une section **« Occasions »** (mariage, anniversaire enfant, entreprise, Saint-Valentin, fête des mères, Halloween, Noël, cactus) : galeries de photos, sur commande. Photos dans `occasions/`, liste dans `menu-config.json` (section `occasions`).
 - Sans contact pendant 45 s, la fiche se ferme. Au bout de 90 s, un **écran de veille** fait défiler les photos (« Touchez l'écran pour voir la carte »).
 - **Marche sans Wi-Fi** : après la première ouverture, la carte et toutes les photos sont gardées sur l'iPad.
 - **Mise à jour automatique** : chaque nuit, GitHub relit la boutique en ligne et met à jour `menu.json`. L'iPad recharge la carte toutes les 30 min. Si vous changez un prix ou ajoutez un produit sur Shopify, il apparaît le lendemain matin, sans rien toucher.

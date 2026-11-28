@@ -107,6 +107,14 @@ function buildMenu(products) {
       url: `https://${config.shop.domain}/products/${p.handle}`,
     });
   }
+  // Galeries par occasion : photos du dossier occasions/, pas de prix (sur commande)
+  for (const o of config.occasions || []) {
+    items.push({
+      handle: o.handle, title: o.title, category: 'occasions', occasion: true, minute: false, quote: false,
+      fromPrice: 0, description: [o.text || 'Des créations aux couleurs de votre événement, préparées sur commande.'],
+      rows: [], choices: [], image: o.images[0], images: o.images,
+    });
+  }
   items.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
   return { updatedAt: new Date().toISOString(), categories: config.categories, items };
 }

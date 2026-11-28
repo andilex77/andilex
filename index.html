@@ -107,6 +107,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row b{font-weight:700;color:var(--pink-d);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:9px 15px;border-radius:99px;background:var(--cyan-l);color:var(--cyan-d);font-weight:600;font-size:16px}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.thumbs button{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--sunk)}
+.thumbs button:active{transform:scale(.96)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
 .close{position:absolute;top:22px;right:22px;z-index:2;width:54px;height:54px;border-radius:54px;background:var(--sunk);
   display:grid;place-items:center;font-size:26px;line-height:1}
 .close:active{transform:scale(.92)}
@@ -198,11 +202,12 @@ const REFRESH = 30 * 60e3;  // relit menu.json (mis à jour chaque nuit par GitH
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const eur = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
-const SUB = { minute: 'Prêt tout de suite, au comptoir', extras: 'Pour personnaliser vos cupcakes' };
+const SUB = { minute: 'Prêt tout de suite, au comptoir', extras: 'Pour personnaliser vos cupcakes', occasions: 'Quelques idées pour vos événements' };
 
 let menu = null, version = '';
 
 function priceLine(it) {
+  if (it.occasion) return '<b>Sur commande</b> · ' + it.images.length + ' photos';
   if (it.quote) return '<b>Sur devis</b>';
   const multi = it.rows.length > 1;
   return (multi ? 'dès ' : '') + '<b>' + eur(it.fromPrice) + '</b>';
@@ -263,17 +268,23 @@ function open(handle) {
   const single = !it.quote && it.rows.length <= 1;
   $('#detail').innerHTML = `
     <h2>${esc(it.title)}</h2>
-    <div class="from">${it.quote ? '<b>Sur devis</b> · demandez-nous au comptoir' : single ? '<b>' + eur(it.rows[0]?.price ?? it.fromPrice) + '</b>' : 'à partir de <b>' + eur(it.fromPrice) + '</b>'}</div>
+    <div class="from">${it.occasion ? '<b>Sur commande</b> · demandez-nous au comptoir' : it.quote ? '<b>Sur devis</b> · demandez-nous au comptoir' : single ? '<b>' + eur(it.rows[0]?.price ?? it.fromPrice) + '</b>' : 'à partir de <b>' + eur(it.fromPrice) + '</b>'}</div>
     ${it.description.length ? `<div class="desc">${it.description.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
     ${it.rows.length > 1 ? `<div class="block"><h4>${esc(it.rowsTitle || "Prix")}</h4><div class="rows">${it.rows.map((r) =>
       `<div class="row"><span>${esc(r.label)}</span><b>${eur(r.price)}</b></div>`).join('')}</div></div>` : ''}
     ${it.choices.map((c) => `<div class="block"><h4>${esc(c.name)}${c.values.length > 1 ? ' au choix' : ''}</h4><div class="chips">${c.values.map((v) =>
-      `<span class="chip">${esc(v)}</span>`).join('')}</div></div>`).join('')}`;
+      `<span class="chip">${esc(v)}</span>`).join('')}</div></div>`).join('')}
+    ${it.occasion ? `<div class="block"><h4>Toutes les photos</h4><div class="thumbs">${imgs.map((s, i) =>
+      `<button data-i="${i}"><img src="${s}" alt="" crossorigin="anonymous" decoding="async"></button>`).join('')}</div></div>` : ''}`;
   $('#detail').scrollTop = 0;
   $('#sheet').classList.add('open');
 }
 function close() { $('#sheet').classList.remove('open'); }
 $('#close').addEventListener('click', close);
+$('#detail').addEventListener('click', (e) => {
+  const t = e.target.closest('.thumbs button'); if (!t) return;
+  const s = $('#slides'); s.scrollTo({ left: +t.dataset.i * s.clientWidth, behavior: 'smooth' });
+});
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') close(); });
 $('#slides').addEventListener('scroll', () => {
   const s = $('#slides'), i = Math.round(s.scrollLeft / s.clientWidth);
@@ -350,7 +361,7 @@ async function load() {
 async function cachePhotos() {
   if (!('serviceWorker' in navigator)) return;
   const reg = await navigator.serviceWorker.ready;
-  const urls = [...new Set(menu.items.flatMap((i) => [i.image, ...i.images]).filter(Boolean))];
+  const urls = [...new Set(menu.items.flatMap((i) => [i.image, ...i.images]).filter(Boolean).map((u) => new URL(u, location.href).href))];
   reg.active?.postMessage({ type: 'photos', urls });
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

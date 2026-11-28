@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T17:48:58.134Z",
+ "updatedAt": "2026-11-28T17:57:43.517Z",
  "categories": [
   {
    "id": "bouquets",
@@ -25,6 +25,11 @@
    "id": "gourmandises",
    "label": "Gourmandises",
    "emoji": "🍪"
+  },
+  {
+   "id": "occasions",
+   "label": "Occasions",
+   "emoji": "🎉"
   },
   {
    "id": "extras",
@@ -863,6 +868,172 @@
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/sablesfloraux3.png?v=1779395077&width=1200"
    ],
    "url": "https://angiescupcakes77.com/products/sables-floraux-flower-biscuits"
+  },
+  {
+   "handle": "mariage",
+   "title": "Mariage",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/mariage0.jpg",
+   "images": [
+    "occasions/mariage0.jpg",
+    "occasions/mariage1.jpg",
+    "occasions/mariage2.jpg",
+    "occasions/mariage.jpg"
+   ]
+  },
+  {
+   "handle": "anniversaire-enfant",
+   "title": "Anniversaire enfant",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/anniversaire_enfant.jpg",
+   "images": [
+    "occasions/anniversaire_enfant.jpg",
+    "occasions/anniversaire_enfant1.jpg",
+    "occasions/anniversaire_enfant2.jpg",
+    "occasions/anniversaire_enfant3.jpg"
+   ]
+  },
+  {
+   "handle": "entreprise",
+   "title": "Entreprise",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/entreprise.jpg",
+   "images": [
+    "occasions/entreprise.jpg",
+    "occasions/entreprise1.jpg",
+    "occasions/entreprise2.jpg",
+    "occasions/entreprise3.jpg"
+   ]
+  },
+  {
+   "handle": "saint-valentin",
+   "title": "Saint-Valentin",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/stvalentin.jpg",
+   "images": [
+    "occasions/stvalentin.jpg",
+    "occasions/stvalentin1.jpg",
+    "occasions/stvalentin2.jpg"
+   ]
+  },
+  {
+   "handle": "fete-des-meres",
+   "title": "Fête des mères",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/fete_des_meres.jpg",
+   "images": [
+    "occasions/fete_des_meres.jpg",
+    "occasions/fete_des_meres1.jpg",
+    "occasions/fete_des_meres2.jpg",
+    "occasions/fete_des_meres3.jpg"
+   ]
+  },
+  {
+   "handle": "halloween",
+   "title": "Halloween",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/halloween.jpg",
+   "images": [
+    "occasions/halloween.jpg",
+    "occasions/halloween1.jpg",
+    "occasions/halloween2.jpg",
+    "occasions/halloween3.jpg"
+   ]
+  },
+  {
+   "handle": "noel",
+   "title": "Noël",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/noel.jpg",
+   "images": [
+    "occasions/noel.jpg",
+    "occasions/noel1.jpg",
+    "occasions/noel2.jpg",
+    "occasions/noel3.jpg"
+   ]
+  },
+  {
+   "handle": "cactus-succulentes",
+   "title": "Cactus et succulentes",
+   "category": "occasions",
+   "occasion": true,
+   "minute": false,
+   "quote": false,
+   "fromPrice": 0,
+   "description": [
+    "Des créations aux couleurs de votre événement, préparées sur commande."
+   ],
+   "rows": [],
+   "choices": [],
+   "image": "occasions/cactus_et_succulentes.jpg",
+   "images": [
+    "occasions/cactus_et_succulentes.jpg",
+    "occasions/cactus_et_succulentes1.jpg",
+    "occasions/cactus_et_succulentes2.jpg"
+   ]
   },
   {
    "handle": "boite-cadeau-pour-les-bouqcakes-19-cupcakes",
