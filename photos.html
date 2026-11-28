@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photos de la carte</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFBF7">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBF7;--surface:#fff;--sunk:#F6F1F3;--ink:#1E1A2B;--muted:#6E6578;--line:#EDE6EA;
+  --cyan:#19A7E0;--cyan-d:#0C7DB0;--cyan-l:#E5F5FD;--pink:#E0478F;--pink-d:#C42E73;--pink-l:#FDEBF3;--green:#16A06A;--green-l:#E3F6EE}
+/* Page d'outil, claire comme la carte : pas de thème sombre volontairement. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+header img{width:110px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+header p{color:var(--muted)}
+.steps{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:28px}
+.steps h2{font-size:18px;margin-bottom:10px}
+.steps ol{padding-left:22px;display:grid;gap:8px;font-size:17px}
+.steps b{color:var(--pink-d)}
+.green{display:inline-block;background:#1f883d;color:#fff;font-weight:600;border-radius:7px;padding:1px 9px;font-size:15px}
+h2.t{font-size:22px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.occ{display:block;text-decoration:none;color:inherit;background:var(--surface);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 0 var(--line),0 8px 22px -14px rgba(30,26,43,.3)}
+.occ:active{transform:scale(.97)}
+.occ .ph{aspect-ratio:4/3;background:var(--sunk) center/cover no-repeat}
+.occ .b{padding:12px 14px 14px}
+.occ strong{display:block;font-size:18px}
+.occ span{font-size:14px;color:var(--muted)}
+.occ .add{display:block;margin-top:8px;background:var(--pink);color:#fff;text-align:center;font-weight:700;border-radius:12px;padding:10px}
+.new{margin-top:28px;background:var(--cyan-l);border-radius:22px;padding:20px 22px}
+.new h2{font-size:20px;margin-bottom:6px}
+.new p{color:var(--ink);margin-bottom:12px}
+.new form{display:flex;gap:10px;flex-wrap:wrap}
+.new input{flex:1;min-width:200px;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #bfe3f5;background:#fff}
+.new button{font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--cyan-d);border:0;border-radius:12px;padding:12px 18px}
+.more{margin-top:28px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.more a{color:var(--cyan-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="Angie's Cupcakes">
+    <div><h1>Photos de la carte</h1><p>Ajouter des photos aux occasions de l'iPad</p></div>
+  </header>
+
+  <section class="steps">
+    <h2>Comment faire</h2>
+    <ol>
+      <li>Touchez <b>« Ajouter des photos »</b> sous l'occasion.</li>
+      <li>Touchez <b>« choose your files »</b>, puis <b>Photothèque</b>, et choisissez vos photos.</li>
+      <li>Descendez et touchez le bouton vert <span class="green">Commit changes</span>.</li>
+      <li>C'est tout : les photos apparaissent sur la carte de l'iPad d'ici quelques minutes.</li>
+    </ol>
+  </section>
+
+  <h2 class="t">Les occasions</h2>
+  <div class="grid" id="grid"></div>
+
+  <section class="new">
+    <h2>Nouvelle occasion</h2>
+    <p>Écrivez son nom (ex. Baptême, Communion…), puis ajoutez ses photos comme d'habitude.</p>
+    <form id="newForm">
+      <input id="newName" placeholder="Nom de l'occasion" autocomplete="off" required>
+      <button>Ajouter des photos</button>
+    </form>
+  </section>
+
+  <div class="more">
+    <p>Supprimer une photo : touchez <b>« Voir les photos »</b>, ouvrez la photo, menu <b>⋯</b> en haut à droite, puis <b>Delete file</b> et <span class="green">Commit changes</span>.</p>
+    <p>La première photo (par ordre de nom) est celle qu'on voit sur la carte.</p>
+    <p><a href="./">← Retour à la carte</a></p>
+  </div>
+</div>
+<script>
+const REPO = 'https://github.com/andilex77/andilex';
+const enc = (s) => s.split('/').map(encodeURIComponent).join('/');
+const upload = (name) => `${REPO}/upload/main/occasions/${enc(name)}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+fetch('menu.json?t=' + Date.now(), { cache: 'no-store' })
+  .then((r) => r.json())
+  .then((m) => {
+    document.getElementById('grid').innerHTML = m.items.filter((i) => i.occasion).map((o) => `
+      <div class="occ">
+        <div class="ph" style="background-image:url('${o.image}')"></div>
+        <div class="b">
+          <strong>${esc(o.title)}</strong>
+          <span>${o.images.length} photo${o.images.length > 1 ? 's' : ''} · <a href="${REPO}/tree/main/occasions/${enc(o.title)}">Voir les photos</a></span>
+          <a class="add" href="${upload(o.title)}">Ajouter des photos</a>
+        </div>
+      </div>`).join('');
+  });
+
+document.getElementById('newForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('newName').value.trim().replace(/[\/\\]/g, ' ');
+  if (name) location.href = upload(name);
+});
+</script>
+</body>
+</html>

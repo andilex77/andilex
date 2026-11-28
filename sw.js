@@ -1,7 +1,7 @@
 // Mode hors ligne : la carte et toutes ses photos restent sur l'iPad si le Wi-Fi coupe.
 // - menu.json : réseau d'abord (pour avoir les prix du jour), sinon la dernière version gardée
 // - pages, logo, polices, photos Shopify : servis depuis l'iPad, rafraîchis en arrière-plan
-const SHELL = 'carte-shell-v3';
+const SHELL = 'carte-shell-v4';
 const PHOTOS = 'carte-photos-v1';
 const SHELL_FILES = ['./', 'index.html', 'logo.png', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'menu.json'];
 
@@ -44,7 +44,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.pathname.endsWith('/menu.json')) return e.respondWith(networkFirst(req));
   if (url.hostname === 'cdn.shopify.com') return e.respondWith(staleWhileRevalidate(req, PHOTOS));
-  if (req.mode === 'navigate') return e.respondWith(staleWhileRevalidate(new Request('index.html'), SHELL));
+  if (req.mode === 'navigate' && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')))
+    return e.respondWith(staleWhileRevalidate(new Request('index.html'), SHELL));
   if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com/.test(url.hostname))
     return e.respondWith(staleWhileRevalidate(req, SHELL));
 });

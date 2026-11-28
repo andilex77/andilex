@@ -76,6 +76,26 @@ function priceTable(p, variants) {
   return { rows, rowsTitle: priced.map((i) => p.options[i].name).join(" · "), choices };
 }
 
+const PHOTO = /\.(jpe?g|png|webp|avif)$/i;
+function readOccasions() {
+  if (!fs.existsSync('occasions')) return [];
+  const order = config.occasionsOrder || [];
+  const rank = (t) => (order.includes(t) ? order.indexOf(t) : order.length);
+  return fs
+    .readdirSync('occasions', { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => ({
+      title: d.name.normalize('NFC'),
+      images: fs
+        .readdirSync(`occasions/${d.name}`)
+        .filter((f) => PHOTO.test(f))
+        .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }))
+        .map((f) => encodeURI(`occasions/${d.name}/${f}`)),
+    }))
+    .filter((o) => o.images.length)
+    .sort((a, b) => rank(a.title) - rank(b.title) || a.title.localeCompare(b.title, 'fr'));
+}
+
 function buildMenu(products) {
   const order = config.categories.map((c) => c.id);
   const items = [];
@@ -107,11 +127,12 @@ function buildMenu(products) {
       url: `https://${config.shop.domain}/products/${p.handle}`,
     });
   }
-  // Galeries par occasion : photos du dossier occasions/, pas de prix (sur commande)
-  for (const o of config.occasions || []) {
+  // Galeries par occasion : un dossier par occasion dans occasions/, pas de prix (sur commande)
+  for (const o of readOccasions()) {
     items.push({
-      handle: o.handle, title: o.title, category: 'occasions', occasion: true, minute: false, quote: false,
-      fromPrice: 0, description: [o.text || 'Des créations aux couleurs de votre événement, préparées sur commande.'],
+      handle: 'occ-' + o.title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      title: o.title, category: 'occasions', occasion: true, minute: false, quote: false,
+      fromPrice: 0, description: [config.occasionText?.[o.title] || 'Des créations aux couleurs de votre événement, préparées sur commande.'],
       rows: [], choices: [], image: o.images[0], images: o.images,
     });
   }

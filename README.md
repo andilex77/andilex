@@ -29,3 +29,9 @@ Site statique, hébergé gratuitement sur GitHub Pages.
 node sync-menu.mjs
 npx http-server -p 5470
 ```
+
+## Ajouter des photos d'occasion (sans ordinateur)
+Ouvrir **photos.html** (`https://andilex77.github.io/andilex/photos.html`) sur l'iPad ou un téléphone connecté à GitHub :
+bouton « Ajouter des photos » sous l'occasion, choisir les photos, puis le bouton vert *Commit changes*.
+GitHub redresse et réduit les photos (`prepare-photos.mjs`) puis met la carte à jour, en ligne en 1 à 2 minutes.
+Chaque dossier de `occasions/` est une occasion : le nom du dossier est le titre, et la 1re photo par ordre de nom est la photo principale.
