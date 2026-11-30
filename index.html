@@ -368,6 +368,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 
 load();
 setInterval(load, REFRESH);
+// Une app d'écran d'accueil reprend sans se recharger : on relit la carte à chaque retour dessus
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && load());
 </script>
 </body>
 </html>
