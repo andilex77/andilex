@@ -94,5 +94,8 @@
     "Noël",
     "Cactus et succulentes"
   ],
-  "_occasions": "Chaque dossier de occasions/ = une occasion (nom du dossier = titre). La 1re photo par ordre alphabétique est la photo principale. Les dossiers absents de occasionsOrder sont ajoutés à la fin."
+  "_occasions": "Chaque dossier de occasions/ = une occasion (nom du dossier = titre). La 1re photo par ordre alphabétique est la photo principale. Les dossiers absents de occasionsOrder sont ajoutés à la fin.",
+  "titles": {
+    "bouquets-xxl-sur-mesure": "Bouquets mariage / XXL"
+  }
 }

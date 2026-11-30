@@ -27,6 +27,8 @@ Saint-Valentin, Fête des mères, Halloween, Noël, Cactus et succulentes…).
 (handle = clé de `categoryOf` dans `menu-config.json`, ex. `bouquets-xxl-sur-mesure`). Ces photos passent
 **avant** celles de Shopify, la 1re devient la photo de la carte. Même procédure (copie, commit, push), Shopify n'est pas modifié.
 
+Renommer un produit sur la carte (sans toucher Shopify) : `titles` dans `menu-config.json` (ex. bouquet XXL → « Bouquets mariage / XXL »).
+
 Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasion : `occasionText` dans
 `menu-config.json` (`{"Mariage": "…"}`). Ordre des occasions : `occasionsOrder`.
 

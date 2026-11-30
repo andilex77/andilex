@@ -119,7 +119,7 @@ function buildMenu(products) {
     const { rows, rowsTitle = "", choices } = quote ? { rows: [], choices: p.options.map((o) => ({ name: o.name, values: o.values })) } : priceTable(p, variants);
     items.push({
       handle: p.handle,
-      title: decode(p.title).replace(/\s*:\s*demandez un devis/i, '').replace(/\s*-\s*Flower biscuits/i, ''),
+      title: config.titles?.[p.handle] || decode(p.title).replace(/\s*:\s*demandez un devis/i, '').replace(/\s*-\s*Flower biscuits/i, ''),
       category,
       minute: config.minuteProducts.includes(p.handle),
       quote,
