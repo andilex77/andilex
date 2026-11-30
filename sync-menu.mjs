@@ -77,6 +77,12 @@ function priceTable(p, variants) {
 }
 
 const PHOTO = /\.(jpe?g|png|webp|avif)$/i;
+const listPhotos = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => PHOTO.test(f)).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).map((f) => encodeURI(`${dir}/${f}`))
+    : [];
+const localPhotos = (handle) => listPhotos(`produits/${handle}`);
+
 function readOccasions() {
   if (!fs.existsSync('occasions')) return [];
   const order = config.occasionsOrder || [];
@@ -122,8 +128,9 @@ function buildMenu(products) {
       rows,
       rowsTitle,
       choices,
-      image: img(p.images[0]?.src, 700),
-      images: p.images.slice(0, 6).map((i) => img(i.src, 1200)),
+      // photos ajoutées dans produits/<handle>/ : affichées avant celles de Shopify
+      image: localPhotos(p.handle)[0] || img(p.images[0]?.src, 700),
+      images: [...localPhotos(p.handle), ...p.images.slice(0, 6).map((i) => img(i.src, 1200))],
       url: `https://${config.shop.domain}/products/${p.handle}`,
     });
   }

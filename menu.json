@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T18:04:48.437Z",
+ "updatedAt": "2026-11-30T15:49:32.887Z",
  "categories": [
   {
    "id": "bouquets",
@@ -66,8 +66,11 @@
      ]
     }
    ],
-   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image_9342b81b-f789-482c-a6f4-b860a06b7708.webp?v=1779897973&width=700",
+   "image": "produits/bouquets-xxl-sur-mesure/01.jpg",
    "images": [
+    "produits/bouquets-xxl-sur-mesure/01.jpg",
+    "produits/bouquets-xxl-sur-mesure/02.jpg",
+    "produits/bouquets-xxl-sur-mesure/03.jpg",
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/image_9342b81b-f789-482c-a6f4-b860a06b7708.webp?v=1779897973&width=1200",
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/197F2FF4-6CEA-468C-9B58-4E6A18BE3DE1.jpg?v=1780863824&width=1200",
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouqetxxl.avif?v=1778948829&width=1200",
@@ -882,8 +885,11 @@
    ],
    "rows": [],
    "choices": [],
-   "image": "occasions/Mariage/01.jpg",
+   "image": "occasions/Mariage/00-1.jpg",
    "images": [
+    "occasions/Mariage/00-1.jpg",
+    "occasions/Mariage/00-2.jpg",
+    "occasions/Mariage/00-3.jpg",
     "occasions/Mariage/01.jpg",
     "occasions/Mariage/02.jpg",
     "occasions/Mariage/03.jpg",

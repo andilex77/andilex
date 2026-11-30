@@ -23,6 +23,10 @@ Saint-Valentin, Fête des mères, Halloween, Noël, Cactus et succulentes…).
    et fusionne-la si tu en as le droit ; sinon explique simplement à Angie qu'il faut demander à son fils
    de valider la proposition sur GitHub.
 
+**Photos pour un produit** (ex. « bouquet XXL », « bento cake ») : dossier `produits/<handle Shopify>/`
+(handle = clé de `categoryOf` dans `menu-config.json`, ex. `bouquets-xxl-sur-mesure`). Ces photos passent
+**avant** celles de Shopify, la 1re devient la photo de la carte. Même procédure (copie, commit, push), Shopify n'est pas modifié.
+
 Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasion : `occasionText` dans
 `menu-config.json` (`{"Mariage": "…"}`). Ordre des occasions : `occasionsOrder`.
 

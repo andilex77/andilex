@@ -9,7 +9,7 @@ on:
     - cron: "30 3 * * *"   # 4h30 / 5h30 à Paris
   push:
     branches: [main]
-    paths: ["occasions/**", "menu-config.json"]
+    paths: ["occasions/**", "produits/**", "menu-config.json"]
   workflow_dispatch:        # bouton "Run workflow" pour forcer une mise à jour
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "carte-bot"
           git config user.email "carte-bot@users.noreply.github.com"
-          git add -A occasions menu.json shopify-products.json
+          git add -A occasions produits menu.json shopify-products.json
           git diff --cached --quiet || git commit -m "Carte mise à jour"
           git pull --rebase --quiet
           git push

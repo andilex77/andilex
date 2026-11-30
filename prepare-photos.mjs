@@ -1,4 +1,4 @@
-// Redresse et réduit les photos déposées dans occasions/ (photos d'iPad de plusieurs Mo -> JPEG 1200 px).
+// Redresse et réduit les photos déposées dans occasions/ et produits/ (photos d'iPad de plusieurs Mo -> JPEG 1200 px).
 // Lancé par GitHub (.github/workflows/sync.yml) après chaque dépôt de photos ; nécessite sharp.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,11 +8,12 @@ const MAX = 1200;
 const PHOTO = /\.(jpe?g|png|webp|avif|heic|heif)$/i;
 let changed = 0;
 
-for (const dir of fs.readdirSync('occasions', { withFileTypes: true })) {
+for (const root of ['occasions', 'produits'].filter((r) => fs.existsSync(r)))
+for (const dir of fs.readdirSync(root, { withFileTypes: true })) {
   if (!dir.isDirectory()) continue;
-  for (const name of fs.readdirSync(path.join('occasions', dir.name))) {
+  for (const name of fs.readdirSync(path.join(root, dir.name))) {
     if (!PHOTO.test(name)) continue;
-    const file = path.join('occasions', dir.name, name);
+    const file = path.join(root, dir.name, name);
     try {
       const img = sharp(fs.readFileSync(file)).rotate(); // applique l'orientation EXIF
       const meta = await img.metadata();
