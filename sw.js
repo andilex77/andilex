@@ -1,20 +1,26 @@
 // Mode hors ligne : la carte et toutes ses photos restent sur l'iPad si le Wi-Fi coupe.
 // - menu.json : réseau d'abord (pour avoir les prix du jour), sinon la dernière version gardée
 // - pages, logo, polices, photos Shopify : servis depuis l'iPad, rafraîchis en arrière-plan
-const SHELL = 'carte-shell-v5';
+// Changer ce numéro à chaque nouvelle version de la carte : les iPad la récupèrent et se rechargent tout seuls
+const SHELL = 'carte-shell-v6';
 const PHOTOS = 'carte-photos-v1';
 const SHELL_FILES = ['./', 'index.html', 'logo.png', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'menu.json'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' : on prend la vraie dernière version, pas une copie du cache du navigateur
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== PHOTOS).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    // Les cartes d'avant la refonte (v1 à v5) ne savent pas se recharger seules : on les recharge une fois
+    const oldDesign = keys.some((k) => /^carte-shell-v[1-5]$/.test(k));
+    await Promise.all(keys.filter((k) => k !== SHELL && k !== PHOTOS).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // Surtout pas d'await ici : la page rechargée attend que ce service ait fini de s'activer (sinon tout se bloque)
+    if (oldDesign) self.clients.matchAll({ type: 'window' }).then((cs) => cs.forEach((c) => c.navigate && c.navigate(c.url).catch(() => {})));
+  })());
 });
 
 async function networkFirst(req) {

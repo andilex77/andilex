@@ -39,4 +39,10 @@ Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasio
 - Ordre des catégories voulu : Bouquets, Number cakes, Boîtes, Gâteaux & créations, Gourmandises, Occasions,
   Options, **En vitrine en dernier**. Pas de QR codes (retirés à la demande).
 - Page `photos.html` : alternative sans Claude pour ajouter des photos via le site GitHub.
+- Design « vitrine » (validé le 2026-12-04) : fond = le rose des photos studio Shopify (fichiers `-rose`, voir `isStage`),
+  bandeau « Nos incontournables » = `FEATURED` dans `index.html`, petites phrases des catégories = `TAGS`, phrases de l'écran
+  de veille = `MESSAGES` / `TICKER`. Fiche : simulateur de taille (bouquet / boîte / chiffre dessinés en SVG, d'après les
+  libellés de taille) et récap « Mon choix » à montrer au comptoir.
+- Après toute modification de `index.html` : **changer le numéro `carte-shell-vN` dans `sw.js`**, sinon les iPad gardent
+  l'ancienne version en cache ; avec le nouveau numéro ils la récupèrent et se rechargent seuls (au calme, fiche fermée).
 - Test local : `node sync-menu.mjs --offline` puis servir le dossier (ex. `npx http-server -p 5470`).
