@@ -53,7 +53,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .nav .pill{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:99px;background:var(--pink);opacity:0;
   box-shadow:0 8px 18px -8px rgba(224,71,143,.75);transition:left .5s var(--ease),width .5s var(--ease),opacity .3s}
 .howbtn{position:fixed;z-index:20;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:14px 20px 14px 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;box-shadow:0 16px 30px -14px rgba(43,27,46,.7)}
-.howbtn i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.howbtn i{font-style:normal;width:32px;height:32px;display:grid;place-items:center;font-weight:800;font-size:18px}
+/* icônes dessinées (icons/*.png, générées sur Arena) à la place des emojis du clavier */
+.ico{display:inline-block;width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.3em;margin-right:.3em;filter:drop-shadow(0 3px 6px rgba(80,20,50,.16))}
+.howbtn .ico{width:32px;height:32px;margin:0;filter:none}
+.sec-h h2 .em{line-height:0}
+.sec-h h2 .em .ico{width:60px;height:60px;margin:-6px 0;vertical-align:middle}
+.f-kick .ico{width:26px;height:26px;margin:-6px 2px -6px -5px}
+.badge .ico{width:20px;height:20px;margin:-5px 4px -5px -3px;filter:none}
+.kick .ico{width:22px;height:22px;margin:-5px 4px -5px -4px;filter:none}
+.steps i .ico{width:44px;height:44px;margin:0}
+.a-cta i .ico{width:36px;height:36px;margin:-4px 0}
+.as-cat .ico{width:40px;height:40px;margin:-10px 6px -10px 0;filter:none}
+.f-bar .tot .ico{width:18px;height:18px;margin:0 0 0 3px;filter:none}
+.how-note .ico{width:26px;height:26px;margin:-6px 6px -6px 0;filter:none}
+.a-ticker .ico{width:30px;height:30px;margin:-8px 8px -8px 0;filter:none}
 .main{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth}
 
 /* ---------- bandeau « incontournables » ---------- */
@@ -110,10 +124,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .card.big{grid-column:span 2;grid-row:span 2}
 .card.w2{grid-column:span 2}
 .card.w4{grid-column:1/-1}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.card img.ok{opacity:1}
+.card>img,.card .fp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.card>img.ok,.card .fp>img.ok{opacity:1}
 .card.stage.w2,.card.stage.w4{background:radial-gradient(60% 110% at 50% 0%,#FD9BBE 0%,#F193B5 52%,#DF88A8 100%)}
-.card.stage.w2 img,.card.stage.w4 img{object-fit:contain;
+.card.stage.w2>img,.card.stage.w4>img{object-fit:contain;
   -webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 36%,#000 64%,transparent 86%);mask-image:linear-gradient(90deg,transparent 14%,#000 36%,#000 64%,transparent 86%)}
 .card .shade{position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,transparent,rgba(66,14,42,.66))}
 .card .meta{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;display:flex;flex-direction:column;align-items:flex-start}
@@ -336,6 +350,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .h-go{font-size:14px;padding:11px 15px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec-h h2{font-size:28px}.sec-h h2 .em{font-size:24px}
+  .sec-h h2 .em .ico{width:42px;height:42px}
   .sec-h .tag{font-size:18px}
   .card .meta{left:12px;right:12px;bottom:12px}
   .card .t{font-size:15.5px}
@@ -408,7 +423,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   </main>
 </div>
 
-<button class="howbtn" id="howBtn"><i>?</i>Comment commander ?</button>
+<button class="howbtn" id="howBtn"><i><img class="ico" src="icons/question.png" alt="?" onerror="this.replaceWith(document.createTextNode(this.alt))"></i>Comment commander ?</button>
 
 <div class="fiche" id="fiche">
   <div class="f-gal"><div class="f-slides" id="fSlides"></div><div class="f-thumbs" id="fThumbs"></div></div>
@@ -424,11 +439,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     <button class="f-close" id="howClose" aria-label="Fermer">✕</button>
     <h2>Comment <em class="serif">commander</em> ?</h2>
     <ol class="steps">
-      <li><i>👆</i><b>Choisissez votre création</b><span>Touchez-la sur l'écran pour voir les tailles, les parfums et les prix.</span></li>
-      <li><i>💬</i><b>Dites-le-nous au comptoir</b><span>Taille, parfum, couleurs : on note tout avec vous.</span></li>
-      <li><i>🧁</i><b>Récupérez-la en boutique</b><span>48 h après la commande. Ce qui est « En vitrine » est prêt tout de suite.</span></li>
+      <li><i><img class="ico" src="icons/tap.png" alt="👆" onerror="this.replaceWith(document.createTextNode(this.alt))"></i><b>Choisissez votre création</b><span>Touchez-la sur l'écran pour voir les tailles, les parfums et les prix.</span></li>
+      <li><i><img class="ico" src="icons/bubble.png" alt="💬" onerror="this.replaceWith(document.createTextNode(this.alt))"></i><b>Dites-le-nous au comptoir</b><span>Taille, parfum, couleurs : on note tout avec vous.</span></li>
+      <li><i><img class="ico" src="icons/bag.png" alt="🧁" onerror="this.replaceWith(document.createTextNode(this.alt))"></i><b>Récupérez-la en boutique</b><span>48 h après la commande. Ce qui est « En vitrine » est prêt tout de suite.</span></li>
     </ol>
-    <p class="how-note">Livraison possible sur devis · Aussi sur <b>angiescupcakes77.com</b></p>
+    <p class="how-note"><img class="ico" src="icons/van.png" alt="🚚" onerror="this.replaceWith(document.createTextNode(this.alt))">Livraison possible sur devis · Aussi sur <b>angiescupcakes77.com</b></p>
   </div>
 </div>
 
@@ -437,7 +452,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   <canvas id="aSpr"></canvas>
   <img class="a-logo" src="logo.png" alt="">
   <div class="a-hello serif" id="aHello">Bonjour !</div>
-  <div class="a-cta"><i>👆</i>Touchez l'écran pour découvrir la carte</div>
+  <div class="a-cta"><i><img class="ico" src="icons/tap.png" alt="👆" onerror="this.replaceWith(document.createTextNode(this.alt))"></i>Touchez l'écran pour découvrir la carte</div>
   <div class="a-ticker"><div class="track" id="aTrack"></div></div>
 </div>
 <canvas id="fx"></canvas>
@@ -468,9 +483,12 @@ const MESSAGES = [
   { a: "Jusqu'à 250 cupcakes", b: 'dans un seul bouquet.', sub: 'Mariages, anniversaires, fiançailles… sur devis.', bg: 'pink' },
   { a: 'Fait main, ici,', b: 'à Lagny-sur-Marne.', sub: 'Préparé à la commande, avec des ingrédients frais.', bg: 'sky' },
 ];
-const TICKER = ['Fleurs pochées à la main', 'Commandez 48 h à l\'avance', 'Bouquets · Boîtes · Number cakes · Gâteaux', 'Couleurs au choix', 'Livraison sur devis'];
+const TICKER = [['bouquets', 'Fleurs pochées à la main'], ['clock', 'Commandez 48 h à l\'avance'], ['boites', 'Bouquets · Boîtes · Number cakes · Gâteaux'], ['extras', 'Couleurs au choix'], ['van', 'Livraison sur devis']];
 
 let menu = null, version = '', cats = [];
+// icône dessinée ; si l'image manque, l'emoji d'origine reprend sa place
+const ico = (name, alt = '') => `<img class="ico" src="icons/${name}.png" alt="${esc(alt)}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+const catIco = (c) => (c && c.id ? ico(c.id, c.emoji) : '');
 const catOf = (it) => menu.categories.find((c) => c.id === it.category) || { emoji: '', label: '' };
 function priceHtml(it) {
   if (it.occasion) return 'Sur commande';
@@ -616,7 +634,7 @@ function bento(n, cols) { // tailles de cartes façon magazine : une grande, les
   return cls;
 }
 function cardHtml(it, cls, i) {
-  const badge = it.minute ? '<span class="badge yellow">⚡ En vitrine</span>' : it.quote ? '<span class="badge">Sur devis</span>' : it.occasion ? `<span class="badge glass">📷 ${it.images.length} photos</span>` : '';
+  const badge = it.minute ? `<span class="badge yellow">${ico('minute', '⚡')}En vitrine</span>` : it.quote ? '<span class="badge">Sur devis</span>' : it.occasion ? `<span class="badge glass">${ico('camera', '📷')}${it.images.length} photos</span>` : '';
   const img = it.image ? `<img src="${it.image}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : '';
   if (cls === 'feature') return `
     <button class="card feature" data-h="${it.handle}" style="--i:${i}">
@@ -637,7 +655,7 @@ function renderSections() {
     const n = c.items.length, unit = c.id === 'occasions' ? 'idées' : n > 1 ? 'créations' : 'création';
     return `
     <section class="sec" id="s-${c.id}">
-      <div class="sec-h"><div><h2><span class="em">${c.emoji}</span>${esc(c.label)}</h2>${TAGS[c.id] ? `<p class="tag serif">${TAGS[c.id]}</p>` : ''}</div><span class="count">${n} ${unit}</span></div>
+      <div class="sec-h"><div><h2><span class="em">${catIco(c)}</span>${esc(c.label)}</h2>${TAGS[c.id] ? `<p class="tag serif">${TAGS[c.id]}</p>` : ''}</div><span class="count">${n} ${unit}</span></div>
       <div class="grid">${c.items.map((it, i) => cardHtml(it, cls[i], i)).join('')}</div>
     </section>`;
   }).join('');
@@ -698,7 +716,7 @@ function renderHero() {
     <article class="h-slide ${stage ? 'stage' : 'photo'}">
       <div class="h-pic"><img src="${pic}" alt="" crossorigin="anonymous" decoding="async"></div>
       <div class="h-txt">
-        <span class="kick">✦ Nos incontournables</span>
+        <span class="kick">${ico('star', '✦')}Nos incontournables</span>
         <h1 class="serif">${esc(it.title)}</h1>
         <p>${esc(short(it.description[0], 120))}</p>
         <div class="h-cta"><span class="h-price">${priceHtml(it)}</span><span class="h-go">${go} →</span></div>
@@ -742,7 +760,7 @@ function openFiche(handle) {
   const rows = it.rows, keypad = rows.length > 1 && rows.every((r) => /^\d$/.test(r.label));
   const more = moreFor(it);
   $('#fScroll').innerHTML = `
-    <span class="f-kick">${catOf(it).emoji} ${esc(catOf(it).label)}</span>
+    <span class="f-kick">${catIco(catOf(it))}${esc(catOf(it).label)}</span>
     <h2 class="f-title serif">${esc(it.title)}</h2>
     <div class="f-price" id="fPrice"></div>
     ${rows.length > 1 ? `<div class="f-sec"><h4>${esc(it.rowsTitle || 'Choix')} · touchez pour choisir</h4><div class="${keypad ? 'keypad' : 'opts'}">${rows.map((r, k) =>
@@ -800,7 +818,7 @@ function renderBar() {
   if (row && it.rows.length > 1) parts.push(rowName(it, row));
   it.choices.forEach((c) => { if (c.values.length > 1) parts.push(c.values[sel.choice[c.name]]); });
   const price = it.occasion ? 'Sur commande' : it.quote ? 'Sur devis' : eur(row ? row.price : it.fromPrice);
-  $('#fBar').innerHTML = `<img src="${it.image}" alt="" crossorigin="anonymous"><div class="sum"><small>Mon choix</small><b>${esc(it.title)}</b><span>${parts.length ? esc(parts.join(' · ')) : 'Fait main, sur commande'}</span></div><div class="tot"><b>${price}</b><span>Montrez cet écran au comptoir 👋</span></div>`;
+  $('#fBar').innerHTML = `<img src="${it.image}" alt="" crossorigin="anonymous"><div class="sum"><small>Mon choix</small><b>${esc(it.title)}</b><span>${parts.length ? esc(parts.join(' · ')) : 'Fait main, sur commande'}</span></div><div class="tot"><b>${price}</b><span>Montrez cet écran au comptoir ${ico('wave', '👋')}</span></div>`;
 }
 $('#fScroll').addEventListener('click', (e) => {
   const o = e.target.closest('.opt'); if (o) { sel.row = +o.dataset.row; return update(); }
@@ -873,8 +891,8 @@ function buildDeck() {
   const prods = menu.items.filter((i) => !i.occasion && i.category !== 'extras' && i.image);
   const stage = shuffle(prods.filter((i) => isStage(i.image)));
   const real = shuffle([...menu.items.filter((i) => i.occasion && i.image), ...prods.filter((i) => !isStage(i.image))]);
-  const S = (it) => ({ kind: 'stage', img: it.images[0] || it.image, html: `<div class="as-pic"><img src="${it.images[0] || it.image}" alt="" crossorigin="anonymous"></div><div class="as-txt"><span class="as-cat">${catOf(it).emoji} ${esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` });
-  const P = (it) => { const img = it.images[Math.floor(Math.random() * it.images.length)] || it.image; return { kind: 'photo', img, html: `<img class="kb" src="${img}" alt="" crossorigin="anonymous"><div class="as-shade"></div><div class="as-txt"><span class="as-cat">${it.occasion ? '🎉 Pour vos occasions' : catOf(it).emoji + ' ' + esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` }; };
+  const S = (it) => ({ kind: 'stage', img: it.images[0] || it.image, html: `<div class="as-pic"><img src="${it.images[0] || it.image}" alt="" crossorigin="anonymous"></div><div class="as-txt"><span class="as-cat">${catIco(catOf(it))}${esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` });
+  const P = (it) => { const img = it.images[Math.floor(Math.random() * it.images.length)] || it.image; return { kind: 'photo', img, html: `<img class="kb" src="${img}" alt="" crossorigin="anonymous"><div class="as-shade"></div><div class="as-txt"><span class="as-cat">${it.occasion ? ico('occasions', '🎉') + 'Pour vos occasions' : catIco(catOf(it)) + esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` }; };
   const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="as-msg"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p>${esc(m.sub)}</p></div>` });
   const deck = []; let s = 0, r = 0, m = 0;
   for (let k = 0; k < 6; k++) {
@@ -910,7 +928,7 @@ function stopAttract() {
   last = Date.now();
 }
 $('#attract').addEventListener('click', (e) => { e.stopPropagation(); burst(e.clientX, e.clientY, 70, 1.5); stopAttract(); });
-$('#aTrack').innerHTML = [0, 1].map(() => TICKER.map((t) => `<span>${esc(t)}</span><b>✿</b>`).join('')).join('');
+$('#aTrack').innerHTML = [0, 1].map(() => TICKER.map(([i, t]) => `<span>${ico(i)}${esc(t)}</span><b>✿</b>`).join('')).join('');
 
 // ---------- inactivité ----------
 let last = Date.now();
