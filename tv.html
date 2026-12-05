@@ -47,6 +47,7 @@ img{display:block}
 .s-cat{display:inline-flex;align-items:center;gap:1.2vmin;font-size:3.2vmin;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .s-cat img{width:5.2vmin;height:5.2vmin}
 .s-cat.live{background:#fff;color:var(--pink-d);padding:1vmin 2.4vmin 1vmin 1.6vmin;border-radius:99px;letter-spacing:.06em}
+.s-txt h2.long{font-size:8.6vmin}
 .s-txt h2{font-size:11.5vmin;line-height:.95;letter-spacing:-.015em;margin:2.4vmin 0 3.6vmin;text-shadow:0 .5vmin 4vmin rgba(120,20,70,.28)}
 .s-price{display:inline-block;background:#fff;color:var(--pink-d);font-weight:800;font-size:5.2vmin;padding:1.6vmin 3.6vmin;border-radius:99px;box-shadow:0 2vmin 4vmin -2vmin rgba(80,10,50,.7)}
 .s-price small{font-size:3.2vmin;color:var(--muted);font-weight:600;margin-right:1vmin}
@@ -145,10 +146,11 @@ img{display:block}
   .logo{width:32vmin}
   .s-txt{left:6%;right:6%;width:auto;top:26vmin}
   .s-txt h2{font-size:10vmin;margin:1.8vmin 0 2.6vmin}
+  .s-txt h2.long{font-size:7.6vmin}
   /* produit studio : photo entière (pas de zoom), posée juste au-dessus de la carte */
-  .s-pic{left:3%;right:3%;width:auto;top:auto;bottom:31vmin;height:125.3vmin}
+  .s-pic{left:3%;right:3%;width:auto;top:auto;bottom:24vmin;height:125.3vmin}
   .s-pic img{left:0;width:100%;height:auto;transform:none;animation:floatv 7s ease-in-out infinite;
-    -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+    -webkit-mask-image:radial-gradient(ellipse 52% 48% at 50% 58%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 52% 48% at 50% 58%,#000 70%,transparent 100%)}
   @keyframes floatv{50%{transform:translateY(-1.4vmin)}}
   /* vraies photos : entières, dans un cadre blanc, sur le rose */
   .s.photo{background:var(--stage-bg)}
@@ -321,8 +323,8 @@ function buildDeck() {
   const cat = (it) => it.minute ? `<span class="s-cat live">${ico('minute')}Dispo en vitrine</span>`
     : it.occasion ? `<span class="s-cat">${ico('occasions')}Pour vos occasions</span>` : `<span class="s-cat">${ico(catOf(it).id)}${esc(catOf(it).label)}</span>`;
   const price = (it) => (it.occasion ? '<span class="s-price">Sur commande</span>' : `<span class="s-price">${priceHtml(it)}</span>`);
-  const S = (it) => { const l = (it.images || []).filter(isStage), img = big(turn(it, l.length ? l : [it.image])); return { kind: 'stage', img, html: `<div class="s-pic"><img src="${img}" alt=""></div><div class="s-txt">${cat(it)}<h2 class="serif">${words(it.title)}</h2>${price(it)}</div>` }; };
-  const P = (it) => { const img = big(turn(it, it.images?.length ? it.images : [it.image])); return { kind: 'photo', img, html: `<div class="ph"><img src="${img}" alt=""></div><div class="shade"></div><div class="s-txt">${cat(it)}<h2 class="serif">${words(it.title)}</h2>${price(it)}</div>` }; };
+  const S = (it) => { const l = (it.images || []).filter(isStage), img = big(turn(it, l.length ? l : [it.image])); return { kind: 'stage', img, html: `<div class="s-pic"><img src="${img}" alt=""></div><div class="s-txt">${cat(it)}<h2 class="serif${it.title.length > 24 ? ' long' : ''}">${words(it.title)}</h2>${price(it)}</div>` }; };
+  const P = (it) => { const img = big(turn(it, it.images?.length ? it.images : [it.image])); return { kind: 'photo', img, html: `<div class="ph"><img src="${img}" alt=""></div><div class="shade"></div><div class="s-txt">${cat(it)}<h2 class="serif${it.title.length > 24 ? ' long' : ''}">${words(it.title)}</h2>${price(it)}</div>` }; };
   const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="m"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p class="sub">${esc(m.sub)}</p></div>` });
   // Un tour = chaque produit une fois (≈ 5 min) ; un bloc : 2 produits studio, 1 vraie photo, puis tour à tour commande / horaires / message
   const closedNight = () => { const h = new Date().getHours(); return !status().open && (h >= 20 || h < 7); };
