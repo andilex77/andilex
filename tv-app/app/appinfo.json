@@ -1,0 +1,13 @@
+{
+  "id": "com.angiescupcakes.vitrine",
+  "version": "1.0.0",
+  "vendor": "Angie's Cupcakes",
+  "type": "web",
+  "main": "index.html",
+  "title": "Vitrine Angie's",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#F191B4",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}

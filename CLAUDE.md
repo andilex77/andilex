@@ -48,3 +48,12 @@ Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasio
 - Après toute modification de `index.html` : **changer le numéro `carte-shell-vN` dans `sw.js`**, sinon les iPad gardent
   l'ancienne version en cache ; avec le nouveau numéro ils la récupèrent et se rechargent seuls (au calme, fiche fermée).
 - Test local : `node sync-menu.mjs --offline` puis servir le dossier (ex. `npx http-server -p 5470`).
+
+## Écran de vitrine (LG StanbyME 2, webOS)
+- `tv.html` : diaporama pour la TV posée derrière la vitrine (produits de `menu.json`, statut ouvert/fermé en direct,
+  horaires de la semaine, gros QR vers angiescupcakes77.com, diapo « Bonne nuit » quand c'est fermé le soir).
+  En ligne : https://andilex77.github.io/andilex/tv.html — se recharge seul quand tv.html change, et chaque nuit vers 5 h.
+- Horaires : `horaires.json`, écrit par `sync-menu.mjs` depuis la page d'accueil Shopify (`var horaires` / `horairesExc`
+  du snippet ouvertures-exceptionnelles) → on change les horaires sur Shopify, pas ici (synchro 4h30 et midi).
+- `tv-awake.mp4` : vidéo muette de 16 px en boucle, empêche l'économiseur d'écran de la TV.
+- `tv-app/` : l'app webOS (.ipk) qui ouvre simplement tv.html en ligne ; `installer.bat` l'installe (mode développeur LG).

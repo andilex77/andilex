@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vitrine Angie's</title>
+<style>
+html,body{margin:0;height:100%;background:#F191B4;color:#fff;font:600 4vmin system-ui,sans-serif;display:grid;place-items:center;cursor:none}
+p{text-align:center;line-height:1.4}
+</style>
+</head>
+<body>
+<p id="msg">Angie's Cupcakes<br><small>Connexion au Wi-Fi…</small></p>
+<script>
+// L'écran vit en ligne (GitHub Pages) : il se met à jour tout seul, sans réinstaller l'app.
+// Si le Wi-Fi n'est pas encore là au démarrage de la TV, on réessaie toutes les 15 s.
+var URL_ECRAN = 'https://andilex77.github.io/andilex/tv.html?nohint';
+function essai() {
+  var x = new XMLHttpRequest();
+  x.open('GET', URL_ECRAN + '&t=' + Date.now());
+  x.timeout = 10000;
+  x.onload = function () { if (x.status === 200) location.replace(URL_ECRAN); else setTimeout(essai, 15000); };
+  x.onerror = x.ontimeout = function () { setTimeout(essai, 15000); };
+  x.send();
+}
+essai();
+</script>
+</body>
+</html>

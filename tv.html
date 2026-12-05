@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Angie's Cupcakes · Vitrine</title>
+<meta name="description" content="Écran de vitrine d'Angie's Cupcakes (LG StanbyME) : produits, horaires en direct, commande 24 h/24.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Écran de vitrine : regardé de dehors, à travers la vitre, souvent la nuit.
+   Tout est en vmin pour tenir sur la StanbyME en paysage comme en portrait, quel que soit le zoom du navigateur. */
+:root{
+  --cream:#FFF8F2; --ink:#2B1B2E; --muted:#7D6A7B;
+  --stage-hi:#FFA3C6; --stage:#F191B4; --stage-lo:#DE87A7;
+  --pink:#E0478F; --pink-d:#B92F6F; --rose:#F6A8CB; --cyan-d:#0C7DB0; --green:#1FA35C; --red:#D8344A;
+  --display:'Outfit',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --stage-bg:radial-gradient(90% 120% at 72% -10%,var(--stage-hi) 0%,var(--stage) 48%,var(--stage-lo) 100%);
+  --tick:7vmin; --u:1vmin;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--stage);color:var(--ink);font-family:var(--display);cursor:none;
+  -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+img{display:block}
+.serif{font-family:var(--serif);font-style:italic;font-weight:600;font-variation-settings:'SOFT' 100}
+
+/* ---------- diapos ---------- */
+#slides{position:absolute;inset:0 0 var(--tick) 0;overflow:hidden}
+.s{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.04);transition:opacity 1.1s var(--ease),transform 1.4s var(--ease)}
+.s.in{opacity:1;transform:none}
+.s.stage{background:var(--stage-bg)}
+.s.stage::before,.s.msg.cream::before{content:"";position:absolute;inset:0;background-image:var(--spr);background-size:calc(30 * var(--u));opacity:.45}
+.s.msg.cream::before{opacity:.9}
+.s-pic{position:absolute;right:1%;top:-4%;bottom:-6%;width:56%}
+.s-pic img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);animation:floaty 7s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+@keyframes floaty{50%{transform:translateX(-50%) translateY(-1.4vmin)}}
+.s.photo img.kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14)}}
+.s.photo .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,12,34,.74),rgba(43,12,34,.1) 64%),linear-gradient(0deg,rgba(43,12,34,.5),transparent 45%)}
+.s-txt{position:absolute;left:5%;top:max(19%,calc(var(--u) * 22));width:44%;color:#fff}
+.s-cat{display:inline-flex;align-items:center;gap:1.2vmin;font-size:3.2vmin;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.s-cat img{width:5.2vmin;height:5.2vmin}
+.s-cat.live{background:#fff;color:var(--pink-d);padding:1vmin 2.4vmin 1vmin 1.6vmin;border-radius:99px;letter-spacing:.06em}
+.s-txt h2{font-size:11.5vmin;line-height:.95;letter-spacing:-.015em;margin:2.4vmin 0 3.6vmin;text-shadow:0 .5vmin 4vmin rgba(120,20,70,.28)}
+.s-price{display:inline-block;background:#fff;color:var(--pink-d);font-weight:800;font-size:5.2vmin;padding:1.6vmin 3.6vmin;border-radius:99px;box-shadow:0 2vmin 4vmin -2vmin rgba(80,10,50,.7)}
+.s-price small{font-size:3.2vmin;color:var(--muted);font-weight:600;margin-right:1vmin}
+.w{display:inline-block;opacity:0;transform:translateY(40%)}
+.in .w{animation:wIn .9s var(--ease) forwards;animation-delay:calc(.5s + var(--k) * .09s)}
+.s-price,.s-cat,.s .sub{opacity:0}
+.in .s-price,.in .s-cat,.in .sub{animation:wIn .9s var(--ease) 1s forwards}
+@keyframes wIn{to{opacity:1;transform:none}}
+
+/* messages */
+.s.msg{display:grid;place-items:center;text-align:center;padding:0 6% 6vmin}
+.s.msg.cream{background:var(--cream)}
+.s.msg.sky{background:#DCF2FC}
+.s.msg.pink{background:var(--stage-bg)}
+.s.msg.night{background:radial-gradient(100% 120% at 50% 0%,#4A2A4E 0%,#2B1B2E 60%,#1E1220 100%);color:#fff}
+.m{position:relative}
+.m .l1{display:block;font-weight:800;font-size:9vmin;letter-spacing:-.025em;line-height:1}
+.m .l2{display:block;font-size:12vmin;line-height:1;margin-top:1.4vmin;color:var(--pink)}
+.s.msg.sky .l2{color:var(--cyan-d)}
+.s.msg.pink .l1{color:#fff}
+.s.msg.pink .l2{color:var(--ink)}
+.s.msg.night .l2{color:var(--rose)}
+.m .sub{font-size:3.6vmin;margin-top:3.6vmin;color:var(--muted);font-weight:500;line-height:1.35}
+.s.msg.pink .sub,.s.msg.night .sub{color:#fff}
+.s.msg.night .sub b{color:var(--rose)}
+.moon{position:absolute;right:9%;top:12%;width:12vmin;height:12vmin;border-radius:50%;box-shadow:-2.6vmin 1.6vmin 0 0 #FFE6A8;transform:rotate(-15deg)}
+.star{position:absolute;width:.7vmin;height:.7vmin;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+
+/* horaires */
+.s.hours{background:var(--cream);display:grid;grid-template-columns:auto 1fr;gap:6vmin;align-items:center;padding:6vmin 7%}
+.s.hours::before{content:"";position:absolute;inset:0;background-image:var(--spr);background-size:calc(30 * var(--u));opacity:.6}
+.h-t{position:relative}
+.h-t .l1{display:block;font-weight:800;font-size:8vmin;line-height:1;letter-spacing:-.02em}
+.h-t .l2{display:block;font-size:10vmin;line-height:1.05;color:var(--pink)}
+.h-t .sub{font-size:3.2vmin;color:var(--muted);margin-top:3vmin;font-weight:500;line-height:1.4}
+.days{position:relative;display:flex;flex-direction:column;gap:1.1vmin}
+.day{display:flex;align-items:center;justify-content:space-between;gap:3vmin;background:#fff;border-radius:2.2vmin;padding:1.5vmin 3vmin;
+  font-size:3.6vmin;box-shadow:0 1vmin 3vmin -2vmin rgba(120,40,70,.35);opacity:0;transform:translateX(4vmin)}
+.in .day{animation:wIn .7s var(--ease) forwards;animation-delay:calc(.4s + var(--k) * .08s)}
+.day b{font-weight:700}
+.day span{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.day.today{background:var(--ink);color:#fff}
+.day.today b::after{content:" · aujourd'hui";font-weight:500;color:var(--rose)}
+.day.closed span{color:var(--red)}
+.day.today.closed span{color:#FF9AA8}
+.day.special b{color:var(--pink-d)}
+.day.today.special b{color:#fff}
+
+/* commander la nuit (gros QR) */
+.s.order{background:var(--stage-bg);display:grid;grid-template-columns:1fr auto;gap:6vmin;align-items:center;padding:0 8% 4vmin}
+.s.order::before{content:"";position:absolute;inset:0;background-image:var(--spr);background-size:calc(30 * var(--u));opacity:.45}
+.o-t{position:relative;color:#fff}
+.o-t .l1{display:block;font-weight:800;font-size:8.6vmin;line-height:1;letter-spacing:-.02em}
+.o-t .l2{display:block;font-size:11vmin;line-height:1.02;color:var(--ink);margin-top:1vmin}
+.o-t .sub{font-size:3.6vmin;margin-top:3.4vmin;font-weight:600;line-height:1.4}
+.o-qr{position:relative;background:#fff;border-radius:4vmin;padding:3.4vmin;box-shadow:0 3vmin 6vmin -3vmin rgba(80,10,50,.6);text-align:center}
+.o-qr svg{display:block;width:46vmin;height:46vmin}
+.o-qr p{font-size:3.4vmin;font-weight:700;margin-top:2vmin;color:var(--pink-d)}
+
+/* ---------- habillage permanent ---------- */
+#spr{position:absolute;inset:0 0 var(--tick) 0;z-index:4;pointer-events:none}
+.logo{position:absolute;z-index:5;top:3vmin;left:3vmin;width:26vmin;background:rgba(255,248,242,.97);border-radius:3.4vmin;padding:1.8vmin 2.6vmin;box-shadow:0 2vmin 4vmin -2.4vmin rgba(80,10,50,.6)}
+.logo img{width:100%}
+.card{position:absolute;z-index:5;left:3vmin;bottom:calc(var(--tick) + 3vmin);display:flex;align-items:center;gap:2.4vmin;background:#fff;border-radius:3.4vmin;
+  padding:2vmin 2.4vmin 2vmin 2.8vmin;box-shadow:0 2.4vmin 5vmin -2.4vmin rgba(60,10,40,.7);transition:opacity .6s}
+.card.hide{opacity:0}
+.st{display:flex;flex-direction:column;gap:.6vmin;min-width:30vmin}
+.st .badge{display:inline-flex;align-items:center;gap:1.2vmin;font-size:3.4vmin;font-weight:800;letter-spacing:.08em}
+.st .badge i{width:2.4vmin;height:2.4vmin;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,163,92,.6);animation:ping 2s infinite}
+.st.closed .badge{color:var(--red)}
+.st.closed .badge i{background:var(--red);animation:none}
+.st .badge{color:var(--green)}
+@keyframes ping{70%{box-shadow:0 0 0 1.6vmin rgba(31,163,92,0)}100%{box-shadow:0 0 0 0 rgba(31,163,92,0)}}
+.st .when{font-size:3vmin;font-weight:600;line-height:1.2}
+.st .order{font-size:2.6vmin;color:var(--muted);font-weight:500;margin-top:1vmin;line-height:1.25}
+.st .order b{color:var(--pink-d);font-weight:700}
+.card .qr{width:17vmin;height:17vmin;flex:none}
+.card .qr svg{width:100%;height:100%;display:block}
+.ticker{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--tick);background:var(--ink);color:#fff;overflow:hidden;display:flex;align-items:center}
+.ticker .track{display:flex;flex:none;white-space:nowrap;font-size:3vmin;font-weight:600;animation:tick 60s linear infinite}
+.ticker .track span{display:inline-flex;align-items:center;gap:1.2vmin;padding-right:4vmin}
+.ticker .track img{width:4.2vmin;height:4.2vmin}
+.ticker .track b{color:var(--rose);padding-right:4vmin;font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+.clock{position:absolute;z-index:5;top:3vmin;right:3vmin;font-size:4vmin;font-weight:700;color:#fff;background:rgba(43,27,46,.42);padding:1vmin 2.6vmin;border-radius:99px;font-variant-numeric:tabular-nums}
+.hint{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:3.4vmin;font-weight:700;padding:2.4vmin 4vmin;border-radius:99px;
+  box-shadow:0 2vmin 5vmin rgba(0,0,0,.4);transition:opacity .5s}
+.hint.off{opacity:0;pointer-events:none}
+#awake{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+
+/* ---------- portrait (StanbyME tournée à la verticale) ---------- */
+@media (orientation:portrait){
+  .s-pic{left:0;right:0;width:auto;top:32%;bottom:0}
+  .s-txt{left:6%;right:6%;width:auto;top:13%}
+  .s-txt h2{font-size:9.5vmin;margin:1.6vmin 0 2.4vmin}
+  .s.photo .shade{background:linear-gradient(180deg,rgba(43,12,34,.74),rgba(43,12,34,.1) 55%,rgba(43,12,34,.4))}
+  .s.hours{grid-template-columns:1fr;align-content:center;padding:14vmin 7% 40vmin}
+  .s.order{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;padding:14vmin 7% 40vmin}
+  .o-qr svg{width:44vmin;height:44vmin}
+  .card{left:3vmin;right:3vmin;justify-content:space-between}
+  .s-pic{top:22%;bottom:-12%}
+  .card .qr{width:22vmin;height:22vmin}
+  .st .badge{font-size:4.4vmin}.st .when{font-size:4vmin}.st .order{font-size:3.2vmin}
+  .s.msg{padding-bottom:36vmin}
+  .logo{width:32vmin}
+}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<canvas id="spr"></canvas>
+<div class="logo"><img src="logo.png" alt="Angie's Cupcakes"></div>
+<div class="clock" id="clock"></div>
+<div class="card" id="card">
+  <div class="st" id="st"><span class="badge"><i></i><span id="stBadge">…</span></span><span class="when" id="stWhen"></span>
+    <span class="order"><b>Commandez 24 h/24</b><br>angiescupcakes77.com</span></div>
+  <div class="qr" id="qrSmall"></div>
+</div>
+<div class="ticker"><div class="track" id="track"></div></div>
+<div class="hint off" id="hint">Touchez l'écran pour passer en plein écran</div>
+<!-- Petite vidéo muette qui tourne en boucle : empêche la TV de lancer son économiseur d'écran -->
+<video id="awake" src="tv-awake.mp4" muted loop autoplay playsinline></video>
+
+<script>
+'use strict';
+// ---------- réglages ----------
+const SLIDE_MS = 7500;                 // durée d'une diapo
+const REFRESH_MS = 20 * 60e3;          // relit la carte et les horaires
+const SITE = 'angiescupcakes77.com';
+// Secours si horaires.json n'est pas joignable (copie du site au 2026-12-05 ; la vraie source = le thème Shopify)
+const HOURS_FALLBACK = { weekly: { 3: [[11, 0, 13, 30], [15, 30, 19, 0]], 4: [[15, 30, 19, 0]], 5: [[11, 0, 13, 30], [15, 30, 19, 0]], 6: [[10, 0, 13, 0], [14, 30, 19, 0]] }, exceptions: {} };
+const MESSAGES = [
+  { a: 'Des fleurs…', b: 'qui se mangent.', sub: 'Chaque fleur est pochée à la main, cupcake par cupcake.', bg: 'cream' },
+  { a: "Jusqu'à 250 cupcakes", b: 'dans un seul bouquet.', sub: 'Mariages, anniversaires, fiançailles… sur devis.', bg: 'pink' },
+  { a: 'Fait main, ici,', b: 'à Lagny-sur-Marne.', sub: 'Préparé à la commande, avec des ingrédients frais.', bg: 'sky' },
+];
+const TICKER = [['bouquets', 'Fleurs pochées à la main'], ['clock', 'Commandez 48 h à l\'avance'], ['bag', 'Commande 24 h/24 sur ' + SITE], ['boites', 'Bouquets · Boîtes · Number cakes · Gâteaux'], ['van', 'Livraison sur devis'], ['wave', '43 rue du Chemin de Fer · Lagny-sur-Marne']];
+const QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 31 31" shape-rendering="crispEdges"><rect x="-1" y="-1" width="31" height="31" fill="#fff"/><path stroke="#2B1B2E" d="M0 0.5h7m4 0h1m1 0h3m3 0h1m2 0h7M0 1.5h1m5 0h1m2 0h1m1 0h7m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h2m2 0h1m1 0h1m3 0h1M0 8.5h1m1 0h5m2 0h4m3 0h3m3 0h5M0 9.5h1m3 0h2m1 0h2m1 0h1m1 0h4m1 0h8m3 0h1M1 10.5h7m2 0h2m1 0h5m2 0h1m2 0h2M1 11.5h2m1 0h1m2 0h1m2 0h4m1 0h1m2 0h2m5 0h1m1 0h1M0 12.5h1m4 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m5 0h2M0 13.5h6m1 0h4m4 0h2m1 0h3m1 0h3m3 0h1M0 14.5h1m1 0h1m1 0h3m1 0h3m1 0h1m4 0h2m1 0h2m1 0h1m1 0h2M0 15.5h1m3 0h2m5 0h1m2 0h1m1 0h1m5 0h3m2 0h1M1 16.5h2m2 0h2m2 0h3m4 0h2m7 0h2M0 17.5h1m3 0h1m2 0h1m2 0h1m1 0h4m1 0h8m1 0h1m1 0h1M0 18.5h1m2 0h2m1 0h12m2 0h2m4 0h1M0 19.5h1m1 0h4m6 0h2m1 0h1m3 0h1m2 0h2m3 0h1M0 20.5h1m1 0h1m3 0h1m2 0h2m3 0h2m1 0h1m2 0h5m1 0h3M8 21.5h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m2 0h1m9 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m2 0h1M0 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m6 0h2M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h4m4 0h6M0 27.5h1m5 0h1m2 0h1m5 0h1m1 0h4m2 0h3m1 0h1M0 28.5h7m1 0h3m3 0h2m3 0h1m4 0h1m1 0h1"/></svg>';
+// Si l'app est installée sur la TV, les fichiers viennent du site en ligne (la carte reste à jour sans réinstaller)
+const BASE = window.ANGIES_BASE || '';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const eur = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
+const isStage = (u) => /-rose\.(jpe?g|png|webp)/i.test(u || '');
+const abs = (u) => (/^https?:/.test(u) ? u : BASE + u);
+const big = (u) => abs(u).replace(/([?&]width=)\d+/, '$11400'); // photos Shopify en grand pour l'écran QHD
+const ico = (n) => `<img src="${BASE}icons/${n}.png" alt="" onerror="this.remove()">`;
+const words = (s) => esc(s).split(' ').map((w, k) => `<span class="w" style="--k:${k}">${w}</span>`).join(' ');
+const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+
+$('#qrSmall').innerHTML = QR;
+$('#track').innerHTML = [0, 1].map(() => TICKER.map(([i, t]) => `<span>${ico(i)}${esc(t)}</span><b>✿</b>`).join('')).join('');
+
+// ---------- vermicelles ----------
+const SPR = ['#19A7E0', '#8FD3F4', '#F7C431', '#F6A8CB', '#E0478F', '#FFFFFF'];
+function rng(seed) { let a = 0; for (const ch of String(seed)) a = (a * 31 + ch.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+(function tile() {
+  const r = rng('tile'); let s = '';
+  for (let k = 0; k < 16; k++) { const x = (r() * 220).toFixed(0), y = (r() * 220).toFixed(0), a = (r() * 180).toFixed(0); s += `<rect x="${x}" y="${y}" width="13" height="4.4" rx="2.2" fill="${SPR[k % SPR.length]}" fill-opacity=".55" transform="rotate(${a} ${x} ${y})"/>`; }
+  document.documentElement.style.setProperty('--spr', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">${s}</svg>`)}")`);
+})();
+// pluie de vermicelles légère (canvas en basse résolution : le processeur de la TV est modeste)
+const rain = { c: $('#spr'), g: null, ps: [], last: 0, k: 1 };
+function rainSize() {
+  const c = rain.c, w = c.clientWidth, h = c.clientHeight; rain.k = Math.min(1, 1280 / Math.max(w, 1));
+  c.width = Math.round(w * rain.k); c.height = Math.round(h * rain.k); rain.g = c.getContext('2d');
+  const n = 46, u = Math.min(w, h) / 100;
+  rain.ps = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vy: (3 + Math.random() * 5) * u, ph: Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * 1.6, len: (1.1 + Math.random() * .7) * u, w: .5 * u, col: SPR[Math.floor(Math.random() * SPR.length)] }));
+  rain.w = w; rain.h = h;
+}
+function rainTick(t) {
+  const dt = Math.min(.05, (t - rain.last) / 1000), g = rain.g; rain.last = t;
+  g.setTransform(rain.k, 0, 0, rain.k, 0, 0); g.clearRect(0, 0, rain.w, rain.h); g.lineCap = 'round';
+  for (const p of rain.ps) {
+    p.y += p.vy * dt; p.x += Math.sin(t / 900 + p.ph) * 1.4 * dt * p.len; p.r += p.vr * dt;
+    if (p.y > rain.h + 20) { p.y = -20; p.x = Math.random() * rain.w; }
+    g.save(); g.globalAlpha = .9; g.translate(p.x, p.y); g.rotate(p.r); g.strokeStyle = p.col; g.lineWidth = p.w;
+    g.beginPath(); g.moveTo(-p.len / 2, 0); g.lineTo(p.len / 2, 0); g.stroke(); g.restore();
+  }
+  requestAnimationFrame(rainTick);
+}
+rainSize(); rain.last = performance.now(); requestAnimationFrame(rainTick);
+addEventListener('resize', rainSize);
+
+// ---------- horaires : ouvert / fermé en direct ----------
+let hours = HOURS_FALLBACK;
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const key = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const slotsOf = (d) => hours.exceptions[key(d)] || hours.weekly[d.getDay()] || [];
+const hm = (h, m) => h + 'h' + (m ? pad(m) : '');
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function dayName(d, now) {
+  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  if (diff === 0) return "aujourd'hui";
+  if (diff === 1) return 'demain';
+  if (diff < 7) return JOURS[d.getDay()];
+  return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
+}
+function status(now = new Date()) {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  for (const [h1, m1, h2, m2] of slotsOf(now)) if (mins >= h1 * 60 + m1 && mins < h2 * 60 + m2) return { open: true, until: hm(h2, m2) };
+  for (let k = 0; k < 21; k++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k);
+    for (const [h1, m1] of slotsOf(d)) if (k > 0 || h1 * 60 + m1 > mins) return { open: false, next: dayName(d, now) + ' à ' + hm(h1, m1), today: k === 0 };
+  }
+  return { open: false, next: '' };
+}
+function renderStatus() {
+  const s = status(), st = $('#st');
+  st.classList.toggle('closed', !s.open);
+  $('#stBadge').textContent = s.open ? 'OUVERT' : 'FERMÉ';
+  $('#stWhen').textContent = s.open ? "jusqu'à " + s.until : s.next ? (s.today ? 'Retour ' : 'Réouverture ') + s.next : '';
+  const now = new Date(); $('#clock').textContent = now.getHours() + ':' + pad(now.getMinutes());
+}
+setInterval(renderStatus, 15e3);
+
+// ---------- diapos ----------
+let menu = null;
+function priceHtml(it) {
+  if (it.quote) return 'Sur devis';
+  return (it.rows.length > 1 ? '<small>dès</small>' : '') + eur(it.fromPrice);
+}
+const catOf = (it) => menu.categories.find((c) => c.id === it.category) || { id: '', label: '' };
+function hoursSlide() {
+  const now = new Date(); let rows = '';
+  for (let k = 0; k < 7; k++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k), sl = slotsOf(d);
+    const special = !!hours.exceptions[key(d)];
+    const label = k === 0 ? JOURS[d.getDay()] : (k === 1 ? 'demain' : JOURS[d.getDay()]) + ' ' + d.getDate();
+    rows += `<div class="day${k === 0 ? ' today' : ''}${sl.length ? '' : ' closed'}${special ? ' special' : ''}" style="--k:${k}"><b>${esc(label[0].toUpperCase() + label.slice(1))}</b><span>${sl.length ? sl.map(([a, b, c, e]) => hm(a, b) + ' – ' + hm(c, e)).join(' · ') : 'Fermé'}</span></div>`;
+  }
+  return { kind: 'hours', hideCard: true, html: `<div class="h-t"><span class="l1">Nos horaires</span><em class="l2 serif">cette semaine</em><p class="sub">43 rue du Chemin de Fer<br>Lagny-sur-Marne</p></div><div class="days">${rows}</div>` };
+}
+function orderSlide() {
+  const s = status();
+  const l = s.open ? ['Une envie', 'pour plus tard ?'] : ['La boutique dort…', 'pas les commandes.'];
+  const sub = s.open ? 'Bouquets, boîtes, number cakes : commandez en ligne 48 h à l\'avance.' : 'Commandez en ligne 24 h/24' + (s.next ? ', on vous retrouve ' + s.next + '.' : '.');
+  return { kind: 'order', html: `<div class="o-t"><span class="l1">${words(l[0])}</span><em class="l2 serif">${words(l[1])}</em><p class="sub">${esc(sub)}</p></div><div class="o-qr">${QR}<p>${SITE}</p></div>`, hideCard: true };
+}
+function nightSlide() {
+  let stars = ''; const r = rng('stars');
+  for (let k = 0; k < 40; k++) stars += `<i class="star" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 70).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></i>`;
+  const s = status();
+  return { kind: 'msg night', html: `${stars}<div class="moon"></div><div class="m"><span class="l1">${words('Bonne nuit,')}</span><em class="l2 serif">${words('Lagny !')}</em><p class="sub">${s.next ? 'On rouvre ' + esc(s.next) + '.<br>' : ''}<b>Commandez dès maintenant sur ${SITE}</b></p></div>` };
+}
+function buildDeck() {
+  const prods = menu.items.filter((i) => !i.occasion && i.category !== 'extras' && i.image);
+  const stage = shuffle(prods.filter((i) => isStage(i.images?.[0] || i.image)));
+  const real = shuffle([...menu.items.filter((i) => i.occasion && i.image), ...prods.filter((i) => !isStage(i.images?.[0] || i.image))]);
+  const cat = (it) => it.minute ? `<span class="s-cat live">${ico('minute')}Dispo en vitrine</span>`
+    : it.occasion ? `<span class="s-cat">${ico('occasions')}Pour vos occasions</span>` : `<span class="s-cat">${ico(catOf(it).id)}${esc(catOf(it).label)}</span>`;
+  const price = (it) => (it.occasion ? '<span class="s-price">Sur commande</span>' : `<span class="s-price">${priceHtml(it)}</span>`);
+  const S = (it) => { const img = big(it.images?.[0] || it.image); return { kind: 'stage', img, html: `<div class="s-pic"><img src="${img}" alt=""></div><div class="s-txt">${cat(it)}<h2 class="serif">${words(it.title)}</h2>${price(it)}</div>` }; };
+  const P = (it) => { const l = it.images?.length ? it.images : [it.image], img = big(l[Math.floor(Math.random() * l.length)]); return { kind: 'photo', img, html: `<img class="kb" src="${img}" alt=""><div class="shade"></div><div class="s-txt">${cat(it)}<h2 class="serif">${words(it.title)}</h2>${price(it)}</div>` }; };
+  const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="m"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p class="sub">${esc(m.sub)}</p></div>` });
+  // Un tour ≈ 6 blocs : 2 produits studio, 1 vraie photo, puis tour à tour message / horaires / commande
+  const closedNight = () => { const h = new Date().getHours(); return !status().open && (h >= 20 || h < 7); };
+  const deck = []; let s = 0, r = 0, m = 0;
+  for (let k = 0; k < 6; k++) {
+    if (stage.length) deck.push(S(stage[s++ % stage.length]), S(stage[s++ % stage.length]));
+    if (real.length) deck.push(P(real[r++ % real.length]));
+    deck.push(k % 3 === 0 ? orderSlide : k % 3 === 1 ? hoursSlide : () => (closedNight() && m % 2 === 0 ? (m++, nightSlide()) : M(MESSAGES[m++ % MESSAGES.length])));
+  }
+  return deck;
+}
+const show = { deck: [], i: 0 };
+function preload(src) { return new Promise((ok) => { if (!src) return ok(true); const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src; }); }
+async function next() {
+  if (!show.deck.length || show.i >= show.deck.length) { show.deck = buildDeck(); show.i = 0; }
+  let s = show.deck[show.i++];
+  if (typeof s === 'function') s = s(); // horaires / commande : calculés au moment d'apparaître
+  if (s.img && !(await preload(s.img))) return next(); // photo introuvable : on passe à la suivante
+  const el = document.createElement('div');
+  el.className = 's ' + s.kind; el.innerHTML = s.html;
+  $('#slides').appendChild(el);
+  el.offsetWidth; el.classList.add('in');
+  $('#card').classList.toggle('hide', !!s.hideCard);
+  setTimeout(() => [...$('#slides').children].slice(0, -1).forEach((x) => x.remove()), 1500);
+  // la suivante se télécharge pendant celle-ci
+  const nx = show.deck[show.i]; if (nx && nx.img) preload(nx.img);
+}
+
+// ---------- données ----------
+async function getJSON(u) { const r = await fetch(abs(u) + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function load() {
+  try { const h = await getJSON('horaires.json'); if (h.weekly) hours = h; } catch {}
+  renderStatus();
+  try { const m = await getJSON('menu.json'); if (!menu || m.updatedAt !== menu.updatedAt) { menu = m; show.deck = []; } } catch {}
+}
+let started = false;
+async function boot() {
+  await load();
+  if (!menu) { setTimeout(boot, 30e3); return; } // pas de Wi-Fi au démarrage : on réessaie
+  if (!started) { started = true; next(); setInterval(next, SLIDE_MS); }
+}
+boot();
+setInterval(load, REFRESH_MS);
+
+// Nouvelle version de l'écran publiée -> on recharge. Et un rechargement complet chaque nuit vers 5 h
+// (un navigateur de TV qui tourne des jours finit par ramer) — seulement si internet répond.
+let shell = '';
+async function checkShell() {
+  try {
+    const t = await (await fetch(abs('tv.html') + '?t=' + Date.now(), { cache: 'no-store' })).text();
+    if (shell && t !== shell && !window.ANGIES_BASE) location.reload();
+    shell = t; return true;
+  } catch { return false; }
+}
+checkShell(); setInterval(checkShell, 15 * 60e3);
+const bootDay = new Date().getDate();
+setInterval(async () => { const n = new Date(); if (n.getHours() === 5 && n.getDate() !== bootDay && (await checkShell())) location.reload(); }, 5 * 60e3);
+
+// ---------- rester allumé + plein écran ----------
+const vid = $('#awake'); const play = () => vid.play().catch(() => {});
+play(); setInterval(() => vid.paused && play(), 30e3);
+async function keepAwake() { try { await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && (keepAwake(), play()));
+keepAwake();
+const isFull = () => document.fullscreenElement || document.webkitFullscreenElement || window.ANGIES_BASE;
+function goFull() { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); }
+if (!isFull() && !/[?&]nohint/.test(location.search)) { $('#hint').classList.remove('off'); setTimeout(() => $('#hint').classList.add('off'), 15e3); }
+['click', 'keydown'].forEach((ev) => addEventListener(ev, () => { play(); keepAwake(); if (!isFull()) goFull(); $('#hint').classList.add('off'); }));
+</script>
+</body>
+</html>
