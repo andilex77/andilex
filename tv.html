@@ -174,14 +174,14 @@ img{display:block}
   .s.photo .shade{display:block;background:linear-gradient(180deg,rgba(43,12,34,.6) 0,rgba(43,12,34,.35) 40vmin,transparent 75vmin)}
   .s.photo .s-txt h2{text-shadow:0 .4vmin 3vmin rgba(43,12,34,.6)}
   @keyframes kbs{from{transform:scale(1)}to{transform:scale(1.03)}}
-  .s.hours{grid-template-columns:1fr;align-content:center;padding:26vmin 7% 12vmin}
-  .s.order{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;gap:5vmin;padding:24vmin 7% 8vmin}
-  .o-qr svg{width:56vmin;height:56vmin}
+  .s.hours{grid-template-columns:1fr;align-content:center;align-content:safe center;padding:26vmin 7% 12vmin}
+  .s.order{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;align-content:safe center;gap:5vmin;padding:24vmin 7% 8vmin}
+  .o-qr svg{width:min(56vmin,32vh);height:min(56vmin,32vh)} /* écran moins haut : le QR rétrécit plutôt que de pousser le texte sous le logo */
   .o-t .l1{font-size:9vmin}.o-t .l2{font-size:11.5vmin}.o-t .sub{font-size:4.2vmin}
   .card{left:3vmin;right:3vmin;justify-content:space-between}
   .card .qr{width:22vmin;height:22vmin}
   .st .badge{font-size:4.6vmin}.st .when{font-size:4.2vmin}.st .order{font-size:3.4vmin}
-  .s.msg{padding-bottom:36vmin}
+  .s.msg{padding-top:24vmin;padding-bottom:36vmin} /* le texte centré ne remonte jamais sous le logo, même sur un écran moins haut */
   .m .sub{font-size:4.2vmin}
   .moon{top:30vmin}
 }
