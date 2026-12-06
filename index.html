@@ -84,6 +84,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 5%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.84) 15%,#000 20%,#000 80%,rgba(0,0,0,.84) 85%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.16) 95%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
 .h-slide.photo .h-pic{right:0;width:60%}
 .h-slide.photo .h-pic img{left:0;width:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.h-slide.photo .h-pic.fit{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.h-slide.photo .h-pic.fit img{-webkit-mask-image:none;mask-image:none;object-position:100% 50%}
+/* photo studio entière dans la carte « vedette » : le fond reprend le rose studio plutôt qu'un flou */
+.fp.stage.fit::before{inset:0;background:linear-gradient(180deg,#F092B3,#DF87A7);filter:none}
 .h-slide.on .h-pic img{animation:heroIn 1.2s var(--ease) both}
 .h-slide.stage.on .h-pic img{animation:heroInC 1.2s var(--ease) both}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}}
@@ -127,6 +131,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .card.w4{grid-column:1/-1}
 .card>img,.card .fp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .card>img.ok,.card .fp>img.ok{opacity:1}
+/* photo qu'un recadrage couperait trop (classe .fit posée par fitPhoto) : entière, sur un flou d'elle-même */
+.fit::before{content:"";position:absolute;inset:-8%;background:var(--bgimg) center/cover no-repeat;filter:blur(26px) saturate(1.12) brightness(.94)}
+.fit>img{object-fit:contain!important}
 /* photo studio dans une carte large : la photo garde sa taille, ses bords se fondent dans un fond qui reprend
    exactement le rose de ses bords (dégradé vertical du fond studio des photos -rose), plus sombre vers les côtés de la carte */
 .card.stage.w2,.card.stage.w4{background:linear-gradient(90deg,rgba(120,30,70,.1),rgba(120,30,70,0) 27%,rgba(120,30,70,0) 73%,rgba(120,30,70,.1)),linear-gradient(180deg,#F092B3,#DF87A7)}
@@ -176,10 +183,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .f-gal{position:relative;background:var(--stage-bg);overflow:hidden;min-height:0}
 .f-slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .f-slides::-webkit-scrollbar{display:none}
-.f-slides figure{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:center}
-.f-slides img{width:100%;height:100%;object-fit:cover}
+.f-slides figure{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:center;overflow:hidden}
+.f-slides img{position:relative;width:100%;height:100%;object-fit:cover}
 .f-slides figure.stage{background:linear-gradient(180deg,#F092B3,#DF87A7)}
 .f-slides figure.stage img{object-fit:contain}
+/* flèches de la galerie (les clients ne devinent pas qu'on peut faire glisser) */
+.f-nav{position:absolute;z-index:2;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);
+  display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(60,20,40,.6);transition:transform .2s var(--ease)}
+.f-nav svg{width:30px;height:30px}
+.f-prev{left:16px}.f-next{right:16px}
+.f-nav:active{transform:scale(.9)}
+.f-gal.one .f-nav{display:none}
+.f-next.hint{animation:navHint 1.3s ease-in-out .7s 3}
+@keyframes navHint{50%{transform:translateX(7px) scale(1.08)}}
 .f-thumbs{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px;padding:0 16px;flex-wrap:wrap}
 .f-thumbs button{width:58px;height:58px;border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.6);opacity:.8;
   box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transition:all .3s var(--ease);background:var(--stage)}
@@ -274,9 +290,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4.5%,rgba(0,0,0,.5) 9%,rgba(0,0,0,.84) 13.5%,#000 18%,#000 82%,rgba(0,0,0,.84) 86.5%,rgba(0,0,0,.5) 91%,rgba(0,0,0,.16) 95.5%,transparent),linear-gradient(180deg,transparent,#000 8%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4.5%,rgba(0,0,0,.5) 9%,rgba(0,0,0,.84) 13.5%,#000 18%,#000 82%,rgba(0,0,0,.84) 86.5%,rgba(0,0,0,.5) 91%,rgba(0,0,0,.16) 95.5%,transparent),linear-gradient(180deg,transparent,#000 8%);mask-composite:intersect}
 @keyframes floaty{50%{transform:translateX(-50%) translateY(-10px)}}
-.as.photo img.kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s linear both}
+/* veille, vraies photos : entières dans un cadre blanc (plus de recadrage plein écran), sur un flou de la même photo */
+.as.photo{background:#3A2131}
+.as.photo .as-bg{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(30px) saturate(1.1) brightness(.72)}
+.as.photo .as-frame{position:absolute;right:5%;top:6%;bottom:calc(52px + 5%);width:48%;display:flex;align-items:center;justify-content:center}
+.as.photo .as-frame img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;background:#fff;padding:10px;border-radius:22px;
+  box-shadow:0 30px 70px -24px rgba(30,5,20,.75);animation:kbf 9s linear both}
+@keyframes kbf{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(-1.5deg) scale(1.03)}}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
-.as.photo .as-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,12,34,.72),rgba(43,12,34,.12) 62%),linear-gradient(0deg,rgba(43,12,34,.55),transparent 45%)}
+.as.photo .as-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,12,34,.55),rgba(43,12,34,0) 60%)}
 .as-txt{position:absolute;left:6%;bottom:24%;width:46%;color:#fff}
 .as-txt .as-cat{display:block;font-size:17px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.92}
 .as-txt h2{font-size:clamp(56px,8.2vw,118px);line-height:.94;letter-spacing:-.015em;margin:14px 0 24px;text-shadow:0 4px 34px rgba(120,20,70,.25)}
@@ -343,6 +365,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .as.stage .as-pic{left:0;right:0;width:auto;top:9%;bottom:40%}
   .as.stage{background:linear-gradient(180deg,#F092B3 9%,#DF87A7 60%)}
   .as-txt{left:7%;right:7%;width:auto;bottom:150px}
+  .as.photo .as-frame{left:7%;right:7%;width:auto;top:7%;bottom:44%}
+  .as.photo .as-shade{background:linear-gradient(0deg,rgba(43,12,34,.6),rgba(43,12,34,0) 55%)}
+  .h-slide.photo .h-pic.fit{-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}
+  .h-slide.photo .h-pic.fit img{object-position:50% 50%}
 }
 @media (max-width:600px){
   :root{--pad:16px;--gap:12px}
@@ -432,7 +458,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <button class="howbtn" id="howBtn"><i><img class="ico" src="icons/question.png" alt="?" onerror="this.replaceWith(document.createTextNode(this.alt))"></i>Comment commander ?</button>
 
 <div class="fiche" id="fiche">
-  <div class="f-gal"><div class="f-slides" id="fSlides"></div><div class="f-thumbs" id="fThumbs"></div></div>
+  <div class="f-gal"><div class="f-slides" id="fSlides"></div><button class="f-nav f-prev" id="fPrev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="f-nav f-next" id="fNext" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="f-thumbs" id="fThumbs"></div></div>
   <div class="f-info">
     <button class="f-close" id="fClose" aria-label="Fermer">✕</button>
     <div class="f-scroll" id="fScroll"></div>
@@ -639,6 +665,14 @@ function bento(n, cols) { // tailles de cartes façon magazine : une grande, les
   if (r > 4) { if (k === 1) cls[n - 1] = 'w4'; else if (k === 2) cls[n - 2] = cls[n - 1] = 'w2'; else if (k === 3) cls[n - 3] = 'w2'; }
   return cls;
 }
+// Une photo qu'un recadrage couperait trop (on en verrait moins que data-fit) s'affiche entière, sur un flou d'elle-même
+function fitPhoto(img) {
+  const box = img.parentElement, r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+  box.classList.remove('fit');
+  if (!nw || !r.width || !r.height) return;
+  const k = Math.max(r.width / nw, r.height / nh);
+  if ((r.width * r.height) / (nw * nh * k * k) < +img.dataset.fit) { box.style.setProperty('--bgimg', `url("${img.currentSrc || img.src}")`); box.classList.add('fit'); }
+}
 function wideFit(items, cls) { // une carte large recadre une vraie photo en bandeau : on y met plutôt une photo studio (détourée sur le rose)
   const out = items.slice();
   cls.forEach((c, i) => {
@@ -653,10 +687,10 @@ function cardHtml(it, cls, i) {
   // grandes cartes : la même photo en 1200 px (déjà gardée hors ligne avec les photos de la fiche)
   const base = (u) => (u || '').split('?')[0];
   const src = /^(big|w2|w4|feature)$/.test(cls) ? it.images?.find((u) => base(u) === base(it.image)) || it.image : it.image;
-  const img = it.image ? `<img src="${src}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : '';
+  const img = it.image ? `<img src="${src}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" data-fit=".8" onload="this.classList.add('ok');fitPhoto(this)">` : '';
   if (cls === 'feature') return `
     <button class="card feature" data-h="${it.handle}" style="--i:${i}">
-      <span class="fp">${img}</span>
+      <span class="fp${isStage(it.image) ? ' stage' : ''}">${img}</span>
       <span class="ft"><span class="t">${esc(it.title)}</span><span class="d">${esc(short(it.description[0], 140))}</span>
         ${it.rows.length > 1 ? `<span class="lst">${it.rows.map((r) => `<span>${esc(r.label)} · ${eur(r.price)}</span>`).join('')}</span>` : `<span class="price">${priceHtml(it)}</span>`}</span>
     </button>`;
@@ -732,7 +766,7 @@ function renderHero() {
     const stage = isStage(it.image), pic = it.images[0] || it.image, go = it.occasion ? 'Voir les photos' : it.quote ? 'En savoir plus' : 'Voir les tailles et parfums';
     return `
     <article class="h-slide ${stage ? 'stage' : 'photo'}">
-      <div class="h-pic"><img src="${pic}" alt="" crossorigin="anonymous" decoding="async"></div>
+      <div class="h-pic"><img src="${pic}" alt="" crossorigin="anonymous" decoding="async"${stage ? '' : ' data-fit=".8" onload="fitPhoto(this)"'}></div>
       <div class="h-txt">
         <span class="kick">${ico('star', '✦')}Nos incontournables</span>
         <h1 class="serif">${esc(it.title)}</h1>
@@ -772,8 +806,10 @@ function openFiche(handle) {
   cur = it; sel = { row: 0, choice: {} }; vizPrev = 0;
   it.choices.forEach((c) => (sel.choice[c.name] = 0));
   const imgs = (it.images.length ? it.images : [it.image]).filter(Boolean);
-  $('#fSlides').innerHTML = imgs.map((s) => `<figure class="${isStage(s) ? 'stage' : ''}"><img src="${s}" alt="" crossorigin="anonymous" decoding="async"></figure>`).join('');
+  $('#fSlides').innerHTML = imgs.map((s) => `<figure class="${isStage(s) ? 'stage' : ''}"><img src="${s}" alt="" crossorigin="anonymous" decoding="async"${isStage(s) ? '' : ' data-fit=".9" onload="fitPhoto(this)"'}></figure>`).join('');
   $('#fSlides').scrollLeft = 0;
+  $('.f-gal').classList.toggle('one', imgs.length < 2);
+  const nb = $('#fNext'); nb.classList.remove('hint'); void nb.offsetWidth; if (imgs.length > 1) nb.classList.add('hint');
   $('#fThumbs').innerHTML = imgs.length > 1 ? imgs.map((s, k) => `<button data-k="${k}" class="${k ? '' : 'on'}"><img src="${s}" alt="" crossorigin="anonymous"></button>`).join('') : '';
   const rows = it.rows, keypad = rows.length > 1 && rows.every((r) => /^\d$/.test(r.label));
   const more = moreFor(it);
@@ -847,6 +883,9 @@ $('#fScroll').addEventListener('click', (e) => {
   const t = e.target.closest('.othumbs button'); if (t) goSlide(+t.dataset.k);
 });
 function goSlide(k) { const s = $('#fSlides'); s.scrollTo({ left: k * s.clientWidth, behavior: 'smooth' }); }
+function stepSlide(d) { const s = $('#fSlides'), n = s.children.length; if (n > 1) goSlide((Math.round(s.scrollLeft / s.clientWidth) + d + n) % n); }
+$('#fPrev').addEventListener('click', (e) => { e.stopPropagation(); stepSlide(-1); });
+$('#fNext').addEventListener('click', (e) => { e.stopPropagation(); $('#fNext').classList.remove('hint'); stepSlide(1); });
 $('#fThumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goSlide(+b.dataset.k); });
 $('#fSlides').addEventListener('scroll', () => {
   const s = $('#fSlides'), i = Math.round(s.scrollLeft / s.clientWidth);
@@ -910,7 +949,7 @@ function buildDeck() {
   const stage = shuffle(prods.filter((i) => isStage(i.image)));
   const real = shuffle([...menu.items.filter((i) => i.occasion && i.image), ...prods.filter((i) => !isStage(i.image))]);
   const S = (it) => ({ kind: 'stage', img: it.images[0] || it.image, html: `<div class="as-pic"><img src="${it.images[0] || it.image}" alt="" crossorigin="anonymous"></div><div class="as-txt"><span class="as-cat">${catIco(catOf(it))}${esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` });
-  const P = (it) => { const img = it.images[Math.floor(Math.random() * it.images.length)] || it.image; return { kind: 'photo', img, html: `<img class="kb" src="${img}" alt="" crossorigin="anonymous"><div class="as-shade"></div><div class="as-txt"><span class="as-cat">${it.occasion ? ico('occasions', '🎉') + 'Pour vos occasions' : catIco(catOf(it)) + esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` }; };
+  const P = (it) => { const img = it.images[Math.floor(Math.random() * it.images.length)] || it.image; return { kind: 'photo', img, html: `<div class="as-bg" style="background-image:url('${img.replace(/&/g, '&amp;')}')"></div><div class="as-frame"><img src="${img}" alt="" crossorigin="anonymous"></div><div class="as-shade"></div><div class="as-txt"><span class="as-cat">${it.occasion ? ico('occasions', '🎉') + 'Pour vos occasions' : catIco(catOf(it)) + esc(catOf(it).label)}</span><h2 class="serif">${words(it.title)}</h2><span class="as-price">${priceHtml(it)}</span></div>` }; };
   const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="as-msg"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p>${esc(m.sub)}</p></div>` });
   const deck = []; let s = 0, r = 0, m = 0;
   for (let k = 0; k < 6; k++) {
@@ -974,6 +1013,7 @@ addEventListener('resize', () => {
   if (rain.on) rain.g = sizeCanvas(rain.c);
   if (!menu) return;
   if (gridCols() !== renderSections.cols) renderSections(); else sizeRows();
+  $$('img[data-fit]').forEach((im) => im.complete && fitPhoto(im));
   const a = activeCat; activeCat = undefined; setActive(a);
 });
 fx.g = sizeCanvas(fx.c);

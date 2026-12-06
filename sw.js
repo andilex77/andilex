@@ -2,7 +2,7 @@
 // - menu.json : réseau d'abord (pour avoir les prix du jour), sinon la dernière version gardée
 // - pages, logo, polices, photos Shopify : servis depuis l'iPad, rafraîchis en arrière-plan
 // Changer ce numéro à chaque nouvelle version de la carte : les iPad la récupèrent et se rechargent tout seuls
-const SHELL = 'carte-shell-v11';
+const SHELL = 'carte-shell-v12';
 const PHOTOS = 'carte-photos-v1';
 const SHELL_FILES = ['./', 'index.html', 'logo.png', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'menu.json'];
 
