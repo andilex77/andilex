@@ -263,6 +263,26 @@ addEventListener('resize', rainSize);
 // ---------- horaires : ouvert / fermé en direct ----------
 let hours = HOURS_FALLBACK;
 const pad = (n) => (n < 10 ? '0' : '') + n;
+// L'horloge de la TV peut être fausse (fuseau, heure d'été pas appliquée…) : on prend l'heure exacte donnée par
+// le serveur du site (en-tête Date) et on la convertit nous-mêmes en heure de Paris.
+let clockOffset = 0; // écart entre l'horloge de la TV et l'heure réelle, en ms
+function syncClock(res) { const d = Date.parse(res.headers.get('Date') || ''); if (d) clockOffset = d + 500 - Date.now(); }
+let parisFmt = null;
+try { parisFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }); } catch {}
+function parisOffsetH(t) { // secours sans Intl : UTC+1, UTC+2 du dernier dimanche de mars au dernier dimanche d'octobre (1 h UTC)
+  const y = new Date(t).getUTCFullYear(), lastSun = (m) => { const d = new Date(Date.UTC(y, m + 1, 0, 1)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.getTime(); };
+  return t >= lastSun(2) && t < lastSun(9) ? 2 : 1;
+}
+// Heure de Paris, rendue comme une date « locale » : getHours(), getDay()… donnent l'heure de la boutique.
+function parisNow() {
+  const t = Date.now() + clockOffset;
+  if (parisFmt) {
+    const p = {}; for (const x of parisFmt.formatToParts(new Date(t))) p[x.type] = +x.value;
+    if (p.year) return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+  }
+  const u = new Date(t + parisOffsetH(t) * 3600e3);
+  return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds());
+}
 const key = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const slotsOf = (d) => hours.exceptions[key(d)] || hours.weekly[d.getDay()] || [];
 const hm = (h, m) => h + 'h' + (m ? pad(m) : '');
@@ -275,7 +295,7 @@ function dayName(d, now) {
   if (diff < 7) return JOURS[d.getDay()];
   return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
 }
-function status(now = new Date()) {
+function status(now = parisNow()) {
   const mins = now.getHours() * 60 + now.getMinutes();
   for (const [h1, m1, h2, m2] of slotsOf(now)) if (mins >= h1 * 60 + m1 && mins < h2 * 60 + m2) return { open: true, until: hm(h2, m2) };
   for (let k = 0; k < 21; k++) {
@@ -289,7 +309,7 @@ function renderStatus() {
   st.classList.toggle('closed', !s.open);
   $('#stBadge').textContent = s.open ? 'OUVERT' : 'FERMÉ';
   $('#stWhen').textContent = s.open ? "jusqu'à " + s.until : s.next ? (s.today ? 'Retour ' : 'Réouverture ') + s.next : '';
-  const now = new Date(); $('#clock').textContent = now.getHours() + ':' + pad(now.getMinutes());
+  const now = parisNow(); $('#clock').textContent = now.getHours() + ':' + pad(now.getMinutes());
 }
 setInterval(renderStatus, 15e3);
 
@@ -301,7 +321,7 @@ function priceHtml(it) {
 }
 const catOf = (it) => menu.categories.find((c) => c.id === it.category) || { id: '', label: '' };
 function hoursSlide() {
-  const now = new Date(); let rows = '';
+  const now = parisNow(); let rows = '';
   for (let k = 0; k < 7; k++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k), sl = slotsOf(d);
     const special = !!hours.exceptions[key(d)];
@@ -335,7 +355,7 @@ function buildDeck() {
   const P = (it) => { const img = big(turn(it, it.images?.length ? it.images : [it.image])); return { kind: 'photo', img, html: `<div class="ph"><img src="${img}" alt=""></div><div class="shade"></div><div class="s-txt">${cat(it)}<h2 class="serif${it.title.length > 24 ? ' long' : ''}">${words(it.title)}</h2>${price(it)}</div>` }; };
   const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="m"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p class="sub">${esc(m.sub)}</p></div>` });
   // Un tour = chaque produit une fois (≈ 5 min) ; un bloc : 2 produits studio, 1 vraie photo, puis tour à tour commande / horaires / message
-  const closedNight = () => { const h = new Date().getHours(); return !status().open && (h >= 20 || h < 7); };
+  const closedNight = () => { const h = parisNow().getHours(); return !status().open && (h >= 20 || h < 7); };
   const deck = []; let s = 0, r = 0, m = 0;
   const blocks = Math.max(Math.ceil(stage.length / 2), real.length, 3);
   for (let k = 0; k < blocks; k++) {
@@ -383,14 +403,16 @@ setInterval(load, REFRESH_MS);
 let shell = '';
 async function checkShell() {
   try {
-    const t = await (await fetch(abs('tv.html') + '?t=' + Date.now(), { cache: 'no-store' })).text();
+    const res = await fetch(abs('tv.html') + '?t=' + Date.now(), { cache: 'no-store' });
+    syncClock(res); renderStatus();
+    const t = await res.text();
     if (shell && t !== shell && !window.ANGIES_BASE) location.reload();
     shell = t; return true;
   } catch { return false; }
 }
 checkShell(); setInterval(checkShell, 15 * 60e3);
-const bootDay = new Date().getDate();
-setInterval(async () => { const n = new Date(); if (n.getHours() === 5 && n.getDate() !== bootDay && (await checkShell())) location.reload(); }, 5 * 60e3);
+const bootDay = parisNow().getDate();
+setInterval(async () => { const n = parisNow(); if (n.getHours() === 5 && n.getDate() !== bootDay && (await checkShell())) location.reload(); }, 5 * 60e3);
 
 // ---------- rester allumé + plein écran ----------
 const vid = $('#awake'); const play = () => vid.play().catch(() => {});
