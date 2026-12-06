@@ -633,9 +633,21 @@ function bento(n, cols) { // tailles de cartes façon magazine : une grande, les
   if (r > 4) { if (k === 1) cls[n - 1] = 'w4'; else if (k === 2) cls[n - 2] = cls[n - 1] = 'w2'; else if (k === 3) cls[n - 3] = 'w2'; }
   return cls;
 }
+function wideFit(items, cls) { // une carte large recadre une vraie photo en bandeau : on y met plutôt une photo studio (détourée sur le rose)
+  const out = items.slice();
+  cls.forEach((c, i) => {
+    if ((c !== 'w2' && c !== 'w4') || isStage(out[i].image)) return;
+    const j = out.findIndex((it, k) => !cls[k] && isStage(it.image));
+    if (j >= 0) [out[i], out[j]] = [out[j], out[i]];
+  });
+  return out;
+}
 function cardHtml(it, cls, i) {
   const badge = it.minute ? `<span class="badge yellow">${ico('minute', '⚡')}En vitrine</span>` : it.quote ? '<span class="badge">Sur devis</span>' : it.occasion ? `<span class="badge glass">${ico('camera', '📷')}${it.images.length} photos</span>` : '';
-  const img = it.image ? `<img src="${it.image}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : '';
+  // grandes cartes : la même photo en 1200 px (déjà gardée hors ligne avec les photos de la fiche)
+  const base = (u) => (u || '').split('?')[0];
+  const src = /^(big|w2|w4|feature)$/.test(cls) ? it.images?.find((u) => base(u) === base(it.image)) || it.image : it.image;
+  const img = it.image ? `<img src="${src}" alt="" crossorigin="anonymous" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : '';
   if (cls === 'feature') return `
     <button class="card feature" data-h="${it.handle}" style="--i:${i}">
       <span class="fp">${img}</span>
@@ -656,7 +668,7 @@ function renderSections() {
     return `
     <section class="sec" id="s-${c.id}">
       <div class="sec-h"><div><h2><span class="em">${catIco(c)}</span>${esc(c.label)}</h2>${TAGS[c.id] ? `<p class="tag serif">${TAGS[c.id]}</p>` : ''}</div><span class="count">${n} ${unit}</span></div>
-      <div class="grid">${c.items.map((it, i) => cardHtml(it, cls[i], i)).join('')}</div>
+      <div class="grid">${wideFit(c.items, cls).map((it, i) => cardHtml(it, cls[i], i)).join('')}</div>
     </section>`;
   }).join('');
   sizeRows(); observe();
