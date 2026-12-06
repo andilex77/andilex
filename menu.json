@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T04:43:53.705Z",
+ "updatedAt": "2026-12-06T00:14:08.289Z",
  "categories": [
   {
    "id": "bouquets",
@@ -324,6 +324,63 @@
     "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/DC766A65-DF11-4EB4-BDB3-44A3B03674BD.jpg?v=1780865875&width=1200"
    ],
    "url": "https://angiescupcakes77.com/products/gender-reveal"
+  },
+  {
+   "handle": "bouquet-leopard",
+   "title": "Bouquet Léopard",
+   "category": "bouquets",
+   "minute": false,
+   "quote": false,
+   "fromPrice": 4900,
+   "description": [
+    "Notre nouveau Bouquet Léopard : des cupcakes fleuris pochés à la main dans des tons pêche, crème, taupe et or, ponctués de taches léopard, réunis dans un papier noir à pois dorés et noués d'un ruban doré. Roses, dahlias, chrysanthèmes et boutons de rose en trompe-l'œil : l'illusion du bouquet est parfaite, avec une touche sauvage et chic.",
+    "Disponible en 7, 12, 19, 24, 30 et 52 cupcakes, en vanille, en chocolat ou les deux.",
+    "Attention : retrait uniquement en boutique. Pas d'envoi."
+   ],
+   "rows": [
+    {
+     "label": "7 cupcakes",
+     "price": 4900
+    },
+    {
+     "label": "12 cupcakes",
+     "price": 8400
+    },
+    {
+     "label": "19 cupcakes",
+     "price": 13300
+    },
+    {
+     "label": "24 cupcakes",
+     "price": 16800
+    },
+    {
+     "label": "30 cupcakes",
+     "price": 20900
+    },
+    {
+     "label": "52 cupcakes",
+     "price": 39000
+    }
+   ],
+   "rowsTitle": "Taille",
+   "choices": [
+    {
+     "name": "Saveur",
+     "values": [
+      "Vanille et chocolat",
+      "Chocolat",
+      "Vanille"
+     ]
+    }
+   ],
+   "image": "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquet-leopard-1.jpg?v=1796515846&width=700",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquet-leopard-1.jpg?v=1796515846&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquet-leopard-3.jpg?v=1796515846&width=1200",
+    "https://cdn.shopify.com/s/files/1/1016/6170/4535/files/bouquet-leopard-2.jpg?v=1796515846&width=1200"
+   ],
+   "url": "https://angiescupcakes77.com/products/bouquet-leopard"
   },
   {
    "handle": "number-cupcakes",
