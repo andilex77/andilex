@@ -145,9 +145,6 @@ img{display:block}
 .ticker .track b{color:var(--rose);padding-right:4vmin;font-weight:600}
 @keyframes tick{to{transform:translateX(-50%)}}
 .clock{position:absolute;z-index:5;top:3vmin;right:3vmin;font-size:4vmin;font-weight:700;color:#fff;background:rgba(43,27,46,.42);padding:1vmin 2.6vmin;border-radius:99px;font-variant-numeric:tabular-nums}
-.hint{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:3.4vmin;font-weight:700;padding:2.4vmin 4vmin;border-radius:99px;
-  box-shadow:0 2vmin 5vmin rgba(0,0,0,.4);transition:opacity .5s}
-.hint.off{opacity:0;pointer-events:none}
 #awake{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 
 /* ---------- portrait (StanbyME tournée à la verticale) ---------- */
@@ -198,7 +195,6 @@ img{display:block}
   <div class="qr" id="qrSmall"></div>
 </div>
 <div class="ticker"><div class="track" id="track"></div></div>
-<div class="hint off" id="hint">Touchez l'écran pour passer en plein écran</div>
 <!-- Petite vidéo muette qui tourne en boucle : empêche la TV de lancer son économiseur d'écran -->
 <video id="awake" src="tv-awake.mp4" muted loop autoplay playsinline></video>
 
@@ -404,8 +400,7 @@ document.addEventListener('visibilitychange', () => document.visibilityState ===
 keepAwake();
 const isFull = () => document.fullscreenElement || document.webkitFullscreenElement || window.ANGIES_BASE;
 function goFull() { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); }
-if (!isFull() && !/[?&]nohint/.test(location.search)) { $('#hint').classList.remove('off'); setTimeout(() => $('#hint').classList.add('off'), 15e3); }
-['click', 'keydown'].forEach((ev) => addEventListener(ev, () => { play(); keepAwake(); if (!isFull()) goFull(); $('#hint').classList.add('off'); }));
+['click', 'keydown'].forEach((ev) => addEventListener(ev, () => { play(); keepAwake(); if (!isFull()) goFull(); }));
 </script>
 </body>
 </html>
