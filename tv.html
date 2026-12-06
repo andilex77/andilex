@@ -32,12 +32,12 @@ img{display:block}
 #slides{position:absolute;inset:0 0 var(--tick) 0;overflow:hidden}
 .s{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.04);transition:opacity 1.1s var(--ease),transform 1.4s var(--ease)}
 .s.in{opacity:1;transform:none}
-.s.stage{background:var(--stage-bg)}
+.s.stage{background:radial-gradient(50% 70% at 22% 35%,rgba(255,176,206,.4),rgba(255,176,206,0) 70%),linear-gradient(180deg,#F092B3 -4%,#DF87A7 106%)} /* = bords des photos studio */
 .s.stage::before,.s.msg.cream::before{content:"";position:absolute;inset:0;background-image:var(--spr);background-size:calc(30 * var(--u));opacity:.45}
 .s.msg.cream::before{opacity:.9}
 .s-pic{position:absolute;right:1%;top:-4%;bottom:-6%;width:56%}
 .s-pic img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);animation:floaty 7s ease-in-out infinite;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+  -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 16%,#000 84%,rgba(0,0,0,.84) 88%,rgba(0,0,0,.5) 92%,rgba(0,0,0,.16) 96%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 16%,#000 84%,rgba(0,0,0,.84) 88%,rgba(0,0,0,.5) 92%,rgba(0,0,0,.16) 96%,transparent)}
 @keyframes floaty{50%{transform:translateX(-50%) translateY(-1.4vmin)}}
 .s.photo .ph{position:absolute;inset:0}
 .s.photo .ph img{width:100%;height:100%;object-fit:cover;animation:kb 9s linear both}
@@ -148,6 +148,7 @@ img{display:block}
   .s-txt h2{font-size:10vmin;margin:1.8vmin 0 2.6vmin}
   .s-txt h2.long{font-size:7.6vmin}
   /* produit studio : photo entière (pas de zoom), posée juste au-dessus de la carte */
+  .s.stage{background:linear-gradient(180deg,#F092B3 calc(100% - 149.3vmin),#DF87A7 calc(100% - 24vmin))}
   .s-pic{left:3%;right:3%;width:auto;top:auto;bottom:24vmin;height:125.3vmin}
   .s-pic img{left:0;width:100%;height:auto;transform:none;animation:floatv 7s ease-in-out infinite;
     -webkit-mask-image:radial-gradient(ellipse 52% 48% at 50% 58%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 52% 48% at 50% 58%,#000 70%,transparent 100%)}

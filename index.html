@@ -72,15 +72,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
 /* ---------- bandeau « incontournables » ---------- */
 .hero{position:relative;height:clamp(400px,60vh,580px);overflow:hidden;touch-action:pan-y;
-  background:linear-gradient(180deg,transparent 55%,var(--stage-lo)),var(--stage-bg)}
+  /* même dégradé vertical que les bords des photos studio : la photo du produit s'y fond sans marche de rose */
+  background:radial-gradient(55% 85% at 14% 18%,rgba(255,176,206,.42),rgba(255,176,206,0) 70%),linear-gradient(180deg,#F092B3,#DF87A7)}
 .hero::before,.foot::before{content:"";position:absolute;inset:0;background-image:var(--spr);opacity:.5;pointer-events:none}
 .h-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s linear .8s}
 .h-slide.on{opacity:1;visibility:visible;transition:opacity .8s var(--ease)}
 .h-pic{position:absolute;top:0;bottom:0;right:3%;width:50%}
 .h-pic img{position:absolute;bottom:0;height:100%}
 .h-slide.stage .h-pic img{left:50%;width:auto;transform:translateX(-50%);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 9%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 5%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.84) 15%,#000 20%,#000 80%,rgba(0,0,0,.84) 85%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.16) 95%,transparent),linear-gradient(180deg,transparent,#000 9%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 5%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.84) 15%,#000 20%,#000 80%,rgba(0,0,0,.84) 85%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.16) 95%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
 .h-slide.photo .h-pic{right:0;width:60%}
 .h-slide.photo .h-pic img{left:0;width:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .h-slide.on .h-pic img{animation:heroIn 1.2s var(--ease) both}
@@ -130,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
    exactement le rose de ses bords (dégradé vertical du fond studio des photos -rose), plus sombre vers les côtés de la carte */
 .card.stage.w2,.card.stage.w4{background:linear-gradient(90deg,rgba(120,30,70,.1),rgba(120,30,70,0) 27%,rgba(120,30,70,0) 73%,rgba(120,30,70,.1)),linear-gradient(180deg,#F092B3,#DF87A7)}
 .card.stage.w2>img,.card.stage.w4>img{left:50%;right:auto;width:auto;max-width:none;transform:translateX(-50%);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 3%,rgba(0,0,0,.5) 6%,rgba(0,0,0,.84) 9%,#000 12%,#000 88%,rgba(0,0,0,.84) 91%,rgba(0,0,0,.5) 94%,rgba(0,0,0,.16) 97%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 3%,rgba(0,0,0,.5) 6%,rgba(0,0,0,.84) 9%,#000 12%,#000 88%,rgba(0,0,0,.84) 91%,rgba(0,0,0,.5) 94%,rgba(0,0,0,.16) 97%,transparent)}
 .card .shade{position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,transparent,rgba(66,14,42,.66))}
 .card .meta{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;display:flex;flex-direction:column;align-items:flex-start}
 .card .t{font-size:19px;font-weight:700;line-height:1.15;text-shadow:0 1px 14px rgba(0,0,0,.25)}
@@ -266,12 +267,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @keyframes revA{from{-webkit-clip-path:circle(0% at 76% 60%);clip-path:circle(0% at 76% 60%)}to{-webkit-clip-path:circle(150% at 76% 60%);clip-path:circle(150% at 76% 60%)}}
 @keyframes revB{from{-webkit-clip-path:circle(0% at 20% 72%);clip-path:circle(0% at 20% 72%)}to{-webkit-clip-path:circle(150% at 20% 72%);clip-path:circle(150% at 20% 72%)}}
 @keyframes revC{from{-webkit-clip-path:circle(0% at 50% 100%);clip-path:circle(0% at 50% 100%)}to{-webkit-clip-path:circle(150% at 50% 100%);clip-path:circle(150% at 50% 100%)}}
-.as.stage{background:var(--stage-bg)}
+.as.stage{background:radial-gradient(50% 70% at 20% 80%,rgba(255,176,206,.4),rgba(255,176,206,0) 70%),linear-gradient(180deg,#F092B3 4%,#DF87A7 calc(100% - 52px))}
 .as.stage::before{content:"";position:absolute;inset:0;background-image:var(--spr);opacity:.45}
 .as.stage .as-pic{position:absolute;right:5%;top:4%;bottom:52px;width:50%}
 .as.stage .as-pic img{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translateX(-50%);animation:floaty 7s ease-in-out infinite;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 8%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 8%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4.5%,rgba(0,0,0,.5) 9%,rgba(0,0,0,.84) 13.5%,#000 18%,#000 82%,rgba(0,0,0,.84) 86.5%,rgba(0,0,0,.5) 91%,rgba(0,0,0,.16) 95.5%,transparent),linear-gradient(180deg,transparent,#000 8%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 4.5%,rgba(0,0,0,.5) 9%,rgba(0,0,0,.84) 13.5%,#000 18%,#000 82%,rgba(0,0,0,.84) 86.5%,rgba(0,0,0,.5) 91%,rgba(0,0,0,.16) 95.5%,transparent),linear-gradient(180deg,transparent,#000 8%);mask-composite:intersect}
 @keyframes floaty{50%{transform:translateX(-50%) translateY(-10px)}}
 .as.photo img.kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s linear both}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
@@ -326,6 +327,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .hero{height:auto}
   .h-slides{position:relative;height:min(640px,70vh)}
   .h-pic,.h-slide.photo .h-pic{left:0;right:0;width:auto;top:0;bottom:auto;height:56%}
+  .hero{background:linear-gradient(180deg,#F092B3,#DF87A7 56%)}
   .h-slide.photo .h-pic img{-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}
   .h-txt{top:auto;bottom:66px;width:auto;right:var(--pad);justify-content:flex-end}
   .h-txt h1{font-size:48px;margin:12px 0 8px}
@@ -339,6 +341,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .f-close{top:14px;right:14px;width:52px;height:52px}
   .f-title{margin-right:58px}
   .as.stage .as-pic{left:0;right:0;width:auto;top:9%;bottom:40%}
+  .as.stage{background:linear-gradient(180deg,#F092B3 9%,#DF87A7 60%)}
   .as-txt{left:7%;right:7%;width:auto;bottom:150px}
 }
 @media (max-width:600px){
