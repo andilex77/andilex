@@ -57,3 +57,5 @@ Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasio
   du snippet ouvertures-exceptionnelles) → on change les horaires sur Shopify, pas ici (synchro 4h30 et midi).
 - `tv-awake.mp4` : vidéo muette de 16 px en boucle, empêche l'économiseur d'écran de la TV.
 - `tv-app/` : l'app webOS (.ipk) qui ouvre simplement tv.html en ligne ; `installer.bat` l'installe (mode développeur LG).
+- **Fermer un jour sur l'écran de vitrine (tv.html)** : `horaires_exceptions` dans `menu-config.json` (`"2026-12-29": []` = fermé), puis
+  `node sync-menu.mjs --offline`, commit, push. Ne pas modifier `horaires.json` à la main : il est réécrit depuis le site deux fois par jour.

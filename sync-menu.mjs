@@ -176,6 +176,9 @@ if (prev && strip(prev) === strip(menu)) {
 
 // Horaires pour l'écran de vitrine (tv.html) : lus sur la page d'accueil de la boutique, où le thème Shopify
 // les publie (snippets/ouvertures-exceptionnelles.liquid -> var horaires / horairesExc). En cas d'échec on garde l'ancien fichier.
+// Les dates de "horaires_exceptions" (menu-config.json) passent par-dessus : [] = fermé, [[10,0,13,0]] = ouvert 10h–13h.
+const prevH = fs.existsSync('horaires.json') ? fs.readFileSync('horaires.json', 'utf8').replace(/\r\n/g, '\n') : '';
+let hours = prevH ? JSON.parse(prevH) : null;
 if (!process.argv.includes('--offline')) {
   try {
     const res = await fetch(`https://${config.shop.domain}/`, { headers: { 'user-agent': 'angies-menu-ipad/1.0' } });
@@ -185,12 +188,14 @@ if (!process.argv.includes('--offline')) {
     if (!weekly) throw new Error('horaires introuvables sur la page');
     // clés numériques sans guillemets ({3:[...]}) -> JSON valide
     const json = (s) => JSON.parse(s.replace(/([{,])(\d+):/g, '$1"$2":'));
-    const hours = { weekly: json(weekly), exceptions: exc ? json(exc) : {} };
-    const prevH = fs.existsSync('horaires.json') ? fs.readFileSync('horaires.json', 'utf8') : '';
-    const out = JSON.stringify(hours, null, 1);
-    if (prevH !== out) { fs.writeFileSync('horaires.json', out); console.log('[horaires] horaires.json mis à jour'); }
-    else console.log('[horaires] aucun changement');
+    hours = { weekly: json(weekly), exceptions: exc ? json(exc) : {} };
   } catch (e) {
-    console.warn(`[horaires] non mis à jour (${e.message})`);
+    console.warn(`[horaires] site illisible, anciens horaires gardés (${e.message})`);
   }
+}
+if (hours) {
+  hours.exceptions = { ...hours.exceptions, ...config.horaires_exceptions };
+  const out = JSON.stringify(hours, null, 1);
+  if (prevH !== out) { fs.writeFileSync('horaires.json', out); console.log('[horaires] horaires.json mis à jour'); }
+  else console.log('[horaires] aucun changement');
 }
