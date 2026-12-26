@@ -59,3 +59,6 @@ Supprimer une photo : supprime le fichier, commit + push. Texte sous une occasio
 - `tv-app/` : l'app webOS (.ipk) qui ouvre simplement tv.html en ligne ; `installer.bat` l'installe (mode développeur LG).
 - **Fermer un jour sur l'écran de vitrine (tv.html)** : `horaires_exceptions` dans `menu-config.json` (`"2026-12-29": []` = fermé), puis
   `node sync-menu.mjs --offline`, commit, push. Ne pas modifier `horaires.json` à la main : il est réécrit depuis le site deux fois par jour.
+- **Écran de vitrine (`tv.html`)** : `STARS` = produits qui reviennent toutes les 30 s ; `SEASONS` = fêtes affichées seulement avant leur date ;
+  `UNIT_PRICES` = prix à la pièce en boutique, par date (Shopify ne connaît que la plaque de 6). Tester une date sans rien publier :
+  `tv.html?date=2027-02-04T16:00`.
