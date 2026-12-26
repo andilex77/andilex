@@ -117,6 +117,8 @@ img{display:block}
 .l-t .l1{display:block;font-weight:800;font-size:8.4vmin;line-height:1;letter-spacing:-.02em}
 .l-t .l2{display:block;font-size:15vmin;line-height:1;color:var(--pink)}
 .l-t .sub{font-size:3.6vmin;color:var(--muted);font-weight:500;margin-top:2.4vmin}
+.l-t .sub b{color:var(--pink-d);font-weight:700}
+.l-it small.lot{margin:0 0 0 .8vmin}
 .l-list{position:relative;display:flex;gap:3vmin;justify-content:center}
 .l-it{flex:1;max-width:30vmin;text-align:center;opacity:0;transform:translateY(5vmin)}
 .in .l-it{animation:wIn .8s var(--ease) forwards;animation-delay:calc(.7s + var(--k) * .15s)}
@@ -382,12 +384,17 @@ function orderSlide() {
   return { kind: 'order', html: `<div class="o-t"><span class="l1">${words(l[0])}</span><em class="l2 serif">${words(l[1])}</em><p class="sub">${esc(sub)}</p></div><div class="o-qr">${QR}<p>${SITE}</p></div>`, hideCard: true };
 }
 // Boutique ouverte : on invite à entrer, avec les produits « En vitrine ». Fermée : on montre la diapo « commander » à la place.
+// Produit vendu en plaque (« Plaque de 6… » dans sa description) : on l'écrit, sinon 20 € passe pour le prix d'une pièce
+function livePrice(i) {
+  const n = (i.description || []).join(' ').match(/plaque de (\d+)/i)?.[1];
+  return n ? eur(i.fromPrice) + `<small class="lot">les ${n}</small>` : priceHtml(i);
+}
 function liveSlide() {
   const list = menu.items.filter((i) => i.minute && i.image).slice(0, 3);
   if (!status().open || !list.length) return orderSlide();
   const imgs = list.map((i) => big(i.images?.[0] || i.image));
-  return { kind: 'live', imgs, html: `<div class="l-t"><span class="l1">${words("C'est ouvert,")}</span><em class="l2 serif">${words('entrez !')}</em><p class="sub">Venez voir la vitrine du jour</p></div><div class="l-list">${list.map((i, k) =>
-    `<div class="l-it" style="--k:${k}"><div class="l-ph"><img src="${imgs[k]}" alt="" onerror="this.parentNode.parentNode.remove()"></div><b>${esc(i.title)}</b><span>${priceHtml(i)}</span></div>`).join('')}</div>` };
+  return { kind: 'live', imgs, html: `<div class="l-t"><span class="l1">${words("C'est ouvert,")}</span><em class="l2 serif">${words('entrez !')}</em><p class="sub">À emporter tout de suite<br><b>Envie d'un lot ? Commandez 48 h avant</b></p></div><div class="l-list">${list.map((i, k) =>
+    `<div class="l-it" style="--k:${k}"><div class="l-ph"><img src="${imgs[k]}" alt="" onerror="this.parentNode.parentNode.remove()"></div><b>${esc(i.title)}</b><span>${livePrice(i)}</span></div>`).join('')}</div>` };
 }
 function nightSlide() {
   let stars = ''; const r = rng('stars');
