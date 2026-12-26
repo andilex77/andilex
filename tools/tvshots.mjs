@@ -37,7 +37,7 @@ for (let n = 0; n < kinds.length; n++) {
     const s = window.__deck[window.__pick[${n}]];
     if (s.img) await preload(s.img);
     const host = document.querySelector('#slides'); host.innerHTML = '';
-    const el = document.createElement('div'); el.className = 's ' + s.kind + ' in'; el.innerHTML = s.html; host.appendChild(el);
+    const el = document.createElement('div'); el.className = 's ' + s.kind + ' in'; el.innerHTML = s.html; host.appendChild(el); fitTitle(el);
     document.querySelector('#card').classList.toggle('hide', !!s.hideCard);
     const im = el.querySelector('img'); if (im && !im.complete) await new Promise((r) => (im.onload = im.onerror = r));
   })()`);
@@ -50,7 +50,7 @@ const over = await evalJs(`(() => {
   const L = document.querySelector('.logo').getBoundingClientRect(); const res = [];
   for (let n = 0; n < window.__pick.length; n++) {
     const s = window.__deck[window.__pick[n]]; const host = document.querySelector('#slides'); host.innerHTML = '';
-    const el = document.createElement('div'); el.className = 's ' + s.kind + ' in'; el.innerHTML = s.html; host.appendChild(el);
+    const el = document.createElement('div'); el.className = 's ' + s.kind + ' in'; el.innerHTML = s.html; host.appendChild(el); fitTitle(el);
     el.querySelectorAll('h1,h2,h3,p,span,b,em').forEach((t) => { if (!t.textContent.trim() || t.children.length > 3) return; const r = t.getBoundingClientRect();
       if (r.width && r.left < L.right && r.right > L.left && r.top < L.bottom && r.bottom > L.top) res.push(s.kind + ' : « ' + t.textContent.trim().slice(0, 40) + ' » ' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' / logo ' + Math.round(L.top) + '-' + Math.round(L.bottom)); });
   }

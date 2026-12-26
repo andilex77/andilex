@@ -66,6 +66,7 @@ img{display:block}
 .in .w{animation:wIn .9s var(--ease) forwards;animation-delay:calc(.5s + var(--k) * .09s)}
 .s-price,.s-cat,.s .sub{opacity:0}
 .in .s-price,.in .s-cat,.in .sub{animation:wIn .9s var(--ease) 1s forwards}
+.w{white-space:nowrap}
 @keyframes wIn{to{opacity:1;transform:none}}
 
 /* messages */
@@ -81,7 +82,8 @@ img{display:block}
 .s.msg.pink .l1{color:#fff}
 .s.msg.pink .l2{color:var(--ink)}
 .s.msg.night .l2{color:var(--rose)}
-.m .sub{font-size:3.6vmin;margin-top:3.6vmin;color:var(--muted);font-weight:500;line-height:1.35}
+.m .l2.long{font-size:10.4vmin}
+.m .sub{max-width:78vmin;margin-left:auto;margin-right:auto;font-size:3.6vmin;margin-top:3.6vmin;color:var(--muted);font-weight:500;line-height:1.35}
 .s.msg.pink .sub,.s.msg.night .sub{color:#fff}
 .s.msg.night .sub b{color:var(--rose)}
 .moon{position:absolute;right:9%;top:12%;width:12vmin;height:12vmin;border-radius:50%;box-shadow:-2.6vmin 1.6vmin 0 0 #FFE6A8;transform:rotate(-15deg)}
@@ -107,6 +109,22 @@ img{display:block}
 .day.today.closed span{color:#FF9AA8}
 .day.special b{color:var(--pink-d)}
 .day.today.special b{color:#fff}
+
+/* boutique ouverte : entrez */
+.s.live{background:var(--cream);display:grid;grid-template-columns:auto 1fr;gap:6vmin;align-items:center;padding:6vmin 6% 6vmin}
+.s.live::before{content:"";position:absolute;inset:0;background-image:var(--spr);background-size:calc(30 * var(--u));opacity:.7}
+.l-t{position:relative}
+.l-t .l1{display:block;font-weight:800;font-size:8.4vmin;line-height:1;letter-spacing:-.02em}
+.l-t .l2{display:block;font-size:15vmin;line-height:1;color:var(--pink)}
+.l-t .sub{font-size:3.6vmin;color:var(--muted);font-weight:500;margin-top:2.4vmin}
+.l-list{position:relative;display:flex;gap:3vmin;justify-content:center}
+.l-it{flex:1;max-width:30vmin;text-align:center;opacity:0;transform:translateY(5vmin)}
+.in .l-it{animation:wIn .8s var(--ease) forwards;animation-delay:calc(.7s + var(--k) * .15s)}
+.l-ph{aspect-ratio:3/4;border-radius:3.4vmin;overflow:hidden;background:#F092B3;border:1vmin solid #fff;box-shadow:0 2.4vmin 5vmin -2.4vmin rgba(120,30,70,.6)}
+.l-ph img{width:100%;height:100%;object-fit:cover}
+.l-it b{display:block;font-size:3.6vmin;font-weight:700;line-height:1.1;margin:2vmin 0 1vmin}
+.l-it span{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:4vmin;padding:.6vmin 2.6vmin;border-radius:99px}
+.l-it small{font-size:2.6vmin;font-weight:600;margin-right:.8vmin}
 
 /* commander la nuit (gros QR) */
 .s.order{background:var(--stage-bg);display:grid;grid-template-columns:1fr auto;gap:6vmin;align-items:center;padding:0 8% 4vmin}
@@ -172,6 +190,8 @@ img{display:block}
   .s.photo .s-txt h2{text-shadow:0 .4vmin 3vmin rgba(43,12,34,.6)}
   @keyframes kbs{from{transform:scale(1)}to{transform:scale(1.03)}}
   .s.hours{grid-template-columns:1fr;align-content:center;align-content:safe center;padding:26vmin 7% 12vmin}
+  .s.live{grid-template-columns:1fr;align-content:center;align-content:safe center;text-align:center;gap:5vmin;padding:24vmin 5% 36vmin}
+  .l-t .l1{font-size:10vmin}.l-t .l2{font-size:18vmin}.l-t .sub{font-size:4.2vmin}
   .s.order{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;align-content:safe center;gap:5vmin;padding:24vmin 7% 8vmin}
   .o-qr svg{width:min(56vmin,32vh);height:min(56vmin,32vh)} /* écran moins haut : le QR rétrécit plutôt que de pousser le texte sous le logo */
   .o-t .l1{font-size:9vmin}.o-t .l2{font-size:11.5vmin}.o-t .sub{font-size:4.2vmin}
@@ -209,8 +229,17 @@ const HOURS_FALLBACK = { weekly: { 3: [[11, 0, 13, 30], [15, 30, 19, 0]], 4: [[1
 const MESSAGES = [
   { a: 'Des fleurs…', b: 'qui se mangent.', sub: 'Chaque fleur est pochée à la main, cupcake par cupcake.', bg: 'cream' },
   { a: "Jusqu'à 250 cupcakes", b: 'dans un seul bouquet.', sub: 'Mariages, anniversaires, fiançailles… sur devis.', bg: 'pink' },
-  { a: 'Fait main, ici,', b: 'à Lagny-sur-Marne.', sub: 'Préparé à la commande, avec des ingrédients frais.', bg: 'sky' },
+  { a: 'Fait main, ici, à', b: 'Lagny-sur-Marne.', cls: 'long', sub: 'Préparé à la commande, avec des ingrédients frais.', bg: 'sky' },
 ];
+// Produits vedettes : ils reviennent toutes les 30 s environ, les autres une fois par tour
+const STARS = ['bouquets-xxl-sur-mesure', 'bouqcakes-deluxe', 'bouqcakes-classiques', 'bouquets-mini-cupcakes', 'bouquet-leopard'];
+// Fêtes : affichées seulement pendant leur période, et plus souvent. day = jour de la fête, before = jours avant.
+const SEASONS = {
+  'occ-saint-valentin': { before: 35, day: (y) => new Date(y, 1, 14) },
+  'occ-fete-des-meres': { before: 30, day: mothersDay },
+  'occ-halloween': { before: 30, day: (y) => new Date(y, 9, 31) },
+  'occ-noel': { before: 40, day: (y) => new Date(y, 11, 24) },
+};
 const TICKER = [['bouquets', 'Fleurs pochées à la main'], ['clock', 'Commandez 48 h à l\'avance'], ['bag', 'Commande 24 h/24 sur ' + SITE], ['boites', 'Bouquets · Boîtes · Number cakes · Gâteaux'], ['van', 'Livraison sur devis'], ['wave', '43 rue du Chemin de Fer · Lagny-sur-Marne']];
 const QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 31 31" shape-rendering="crispEdges"><rect x="-1" y="-1" width="31" height="31" fill="#fff"/><path stroke="#2B1B2E" d="M0 0.5h7m4 0h1m1 0h3m3 0h1m2 0h7M0 1.5h1m5 0h1m2 0h1m1 0h7m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h2m2 0h1m1 0h1m3 0h1M0 8.5h1m1 0h5m2 0h4m3 0h3m3 0h5M0 9.5h1m3 0h2m1 0h2m1 0h1m1 0h4m1 0h8m3 0h1M1 10.5h7m2 0h2m1 0h5m2 0h1m2 0h2M1 11.5h2m1 0h1m2 0h1m2 0h4m1 0h1m2 0h2m5 0h1m1 0h1M0 12.5h1m4 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m5 0h2M0 13.5h6m1 0h4m4 0h2m1 0h3m1 0h3m3 0h1M0 14.5h1m1 0h1m1 0h3m1 0h3m1 0h1m4 0h2m1 0h2m1 0h1m1 0h2M0 15.5h1m3 0h2m5 0h1m2 0h1m1 0h1m5 0h3m2 0h1M1 16.5h2m2 0h2m2 0h3m4 0h2m7 0h2M0 17.5h1m3 0h1m2 0h1m2 0h1m1 0h4m1 0h8m1 0h1m1 0h1M0 18.5h1m2 0h2m1 0h12m2 0h2m4 0h1M0 19.5h1m1 0h4m6 0h2m1 0h1m3 0h1m2 0h2m3 0h1M0 20.5h1m1 0h1m3 0h1m2 0h2m3 0h2m1 0h1m2 0h5m1 0h3M8 21.5h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m2 0h1m9 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m2 0h1M0 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m6 0h2M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h4m4 0h6M0 27.5h1m5 0h1m2 0h1m5 0h1m1 0h4m2 0h3m1 0h1M0 28.5h7m1 0h3m3 0h2m3 0h1m4 0h1m1 0h1"/></svg>';
 // Si l'app est installée sur la TV, les fichiers viennent du site en ligne (la carte reste à jour sans réinstaller)
@@ -274,7 +303,9 @@ function parisOffsetH(t) { // secours sans Intl : UTC+1, UTC+2 du dernier dimanc
   return t >= lastSun(2) && t < lastSun(9) ? 2 : 1;
 }
 // Heure de Paris, rendue comme une date « locale » : getHours(), getDay()… donnent l'heure de la boutique.
+const TEST = new URLSearchParams(location.search).get('date'), TEST0 = Date.now();
 function parisNow() {
+  if (TEST) return new Date(new Date(TEST).getTime() + Date.now() - TEST0);
   const t = Date.now() + clockOffset;
   if (parisFmt) {
     const p = {}; for (const x of parisFmt.formatToParts(new Date(t))) p[x.type] = +x.value;
@@ -303,6 +334,20 @@ function status(now = parisNow()) {
     for (const [h1, m1] of slotsOf(d)) if (k > 0 || h1 * 60 + m1 > mins) return { open: false, next: dayName(d, now) + ' à ' + hm(h1, m1), today: k === 0 };
   }
   return { open: false, next: '' };
+}
+// Fête des mères : dernier dimanche de mai, ou premier de juin si c'est la Pentecôte
+function mothersDay(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const whit = new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1 + 49); // Pâques + 49 jours
+  const d = new Date(y, 4, 31); d.setDate(31 - d.getDay());
+  return key(d) === key(whit) ? new Date(y, 5, d.getDate() + 7 - 31) : d;
+}
+// jours restants si la fête est dans sa période, sinon -1
+function seasonDays(h, now = parisNow()) {
+  const s = SEASONS[h]; if (!s) return -1;
+  const d = Math.round((s.day(now.getFullYear()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return d >= 0 && d <= s.before ? d : -1;
 }
 function renderStatus() {
   const s = status(), st = $('#st');
@@ -336,6 +381,14 @@ function orderSlide() {
   const sub = s.open ? 'Bouquets, boîtes, number cakes : commandez en ligne 48 h à l\'avance.' : 'Commandez en ligne 24 h/24' + (s.next ? ', on vous retrouve ' + s.next + '.' : '.');
   return { kind: 'order', html: `<div class="o-t"><span class="l1">${words(l[0])}</span><em class="l2 serif">${words(l[1])}</em><p class="sub">${esc(sub)}</p></div><div class="o-qr">${QR}<p>${SITE}</p></div>`, hideCard: true };
 }
+// Boutique ouverte : on invite à entrer, avec les produits « En vitrine ». Fermée : on montre la diapo « commander » à la place.
+function liveSlide() {
+  const list = menu.items.filter((i) => i.minute && i.image).slice(0, 3);
+  if (!status().open || !list.length) return orderSlide();
+  const imgs = list.map((i) => big(i.images?.[0] || i.image));
+  return { kind: 'live', imgs, html: `<div class="l-t"><span class="l1">${words("C'est ouvert,")}</span><em class="l2 serif">${words('entrez !')}</em><p class="sub">Venez voir la vitrine du jour</p></div><div class="l-list">${list.map((i, k) =>
+    `<div class="l-it" style="--k:${k}"><div class="l-ph"><img src="${imgs[k]}" alt="" onerror="this.parentNode.parentNode.remove()"></div><b>${esc(i.title)}</b><span>${priceHtml(i)}</span></div>`).join('')}</div>` };
+}
 function nightSlide() {
   let stars = ''; const r = rng('stars');
   for (let k = 0; k < 40; k++) stars += `<i class="star" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 70).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></i>`;
@@ -345,37 +398,50 @@ function nightSlide() {
 const turns = {}; // photo suivante de chaque produit, d'un tour à l'autre
 const turn = (it, list) => { const k = (turns[it.handle] = (turns[it.handle] ?? Math.floor(Math.random() * list.length) - 1) + 1); return list[k % list.length]; };
 function buildDeck() {
-  const prods = menu.items.filter((i) => !i.occasion && i.category !== 'extras' && i.image);
-  const stage = shuffle(prods.filter((i) => isStage(i.images?.[0] || i.image)));
-  const real = shuffle([...menu.items.filter((i) => i.occasion && i.image), ...prods.filter((i) => !isStage(i.images?.[0] || i.image))]);
-  const cat = (it) => it.minute ? `<span class="s-cat live">${ico('minute')}Dispo en vitrine</span>`
+  const all = menu.items.filter((i) => i.category !== 'extras' && i.image);
+  const stars = shuffle(all.filter((i) => STARS.includes(i.handle)));
+  const season = all.filter((i) => seasonDays(i.handle) >= 0);
+  const rest = shuffle(all.filter((i) => !STARS.includes(i.handle) && !SEASONS[i.handle]));
+  const cat = (it) => it.minute && status().open ? `<span class="s-cat live">${ico('minute')}Dispo en vitrine</span>`
+    : seasonDays(it.handle) >= 0 ? `<span class="s-cat live">${ico('clock')}${countdown(it.handle)}</span>`
     : it.occasion ? `<span class="s-cat">${ico('occasions')}Pour vos occasions</span>` : `<span class="s-cat">${ico(catOf(it).id)}${esc(catOf(it).label)}</span>`;
+  const countdown = (h) => { const n = seasonDays(h); return n === 0 ? "C'est aujourd'hui" : n === 1 ? "C'est demain" : 'Dans ' + n + ' jours'; };
   const price = (it) => (it.occasion ? '<span class="s-price">Sur commande</span>' : `<span class="s-price">${priceHtml(it)}</span>`);
   const S = (it) => { const l = (it.images || []).filter(isStage), img = big(turn(it, l.length ? l : [it.image])); return { kind: 'stage', img, html: `<div class="s-pic"><img src="${img}" alt=""></div><div class="s-txt">${cat(it)}<h2 class="serif${it.title.length > 24 ? ' long' : ''}">${words(it.title)}</h2>${price(it)}</div>` }; };
   const P = (it) => { const img = big(turn(it, it.images?.length ? it.images : [it.image])); return { kind: 'photo', img, html: `<div class="ph"><img src="${img}" alt=""></div><div class="shade"></div><div class="s-txt">${cat(it)}<h2 class="serif${it.title.length > 24 ? ' long' : ''}">${words(it.title)}</h2>${price(it)}</div>` }; };
-  const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="m"><span class="l1">${words(m.a)}</span><em class="l2 serif">${words(m.b)}</em><p class="sub">${esc(m.sub)}</p></div>` });
-  // Un tour = chaque produit une fois (≈ 5 min) ; un bloc : 2 produits studio, 1 vraie photo, puis tour à tour commande / horaires / message
+  const M = (m) => ({ kind: 'msg ' + m.bg, html: `<div class="m"><span class="l1">${words(m.a)}</span><em class="l2 serif${m.cls ? ' ' + m.cls : ''}">${words(m.b)}</em><p class="sub">${esc(m.sub)}</p></div>` });
+  // Un bloc de 4 diapos (30 s) : 1 vedette, 2 produits, 1 info (entrez / commander / horaires / message).
+  // En période de fête, sa diapo prend la place de la vedette une fois sur trois.
   const closedNight = () => { const h = parisNow().getHours(); return !status().open && (h >= 20 || h < 7); };
-  const deck = []; let s = 0, r = 0, m = 0;
-  const blocks = Math.max(Math.ceil(stage.length / 2), real.length, 3);
-  for (let k = 0; k < blocks; k++) {
-    if (stage.length) deck.push(S(stage[s++ % stage.length]), S(stage[s++ % stage.length]));
-    if (real.length) deck.push(P(real[r++ % real.length]));
-    deck.push(k % 3 === 0 ? orderSlide : k % 3 === 1 ? hoursSlide : () => (closedNight() && m % 2 === 0 ? (m++, nightSlide()) : M(MESSAGES[m++ % MESSAGES.length])));
+  const card = (it) => (isStage(it.images?.[0] || it.image) ? S(it) : P(it));
+  let m = 0;
+  const infos = [liveSlide, orderSlide, hoursSlide, () => (closedNight() && m % 2 === 0 ? (m++, nightSlide()) : M(MESSAGES[m++ % MESSAGES.length]))];
+  const deck = [];
+  for (let k = 0; k * 2 < rest.length; k++) {
+    if (season.length && k % 3 === 0) deck.push(card(season[(k / 3) % season.length]));
+    else if (stars.length) deck.push(card(stars[k % stars.length]));
+    deck.push(...rest.slice(k * 2, k * 2 + 2).map(card), infos[k % 4]);
   }
   return deck;
 }
 const show = { deck: [], i: 0 };
 function preload(src) { return new Promise((ok) => { if (!src) return ok(true); const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src; }); }
+// À la verticale, un titre sur 2 lignes poussait le prix sur le produit : on le réduit un peu pour tenir sur une ligne
+function fitTitle(el) {
+  const h = el.querySelector('.s-txt h2'); if (!h || innerWidth > innerHeight) return;
+  for (let z = 10; z >= 7.8; z -= .2) { h.style.fontSize = z + 'vmin'; if (h.offsetHeight < z * innerWidth / 100 * 1.5) return; }
+  h.style.fontSize = '8vmin';
+}
 async function next() {
   if (!show.deck.length || show.i >= show.deck.length) { show.deck = buildDeck(); show.i = 0; }
   let s = show.deck[show.i++];
   if (typeof s === 'function') s = s(); // horaires / commande : calculés au moment d'apparaître
   if (s.img && !(await preload(s.img))) return next(); // photo introuvable : on passe à la suivante
+  if (s.imgs) await Promise.all(s.imgs.map(preload));
   const el = document.createElement('div');
   el.className = 's ' + s.kind; el.innerHTML = s.html;
   $('#slides').appendChild(el);
-  el.offsetWidth; el.classList.add('in');
+  fitTitle(el); el.offsetWidth; el.classList.add('in');
   $('#card').classList.toggle('hide', !!s.hideCard);
   setTimeout(() => [...$('#slides').children].slice(0, -1).forEach((x) => x.remove()), 1500);
   // la suivante se télécharge pendant celle-ci
